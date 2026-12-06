@@ -6,17 +6,55 @@
   <title>IFI-Brief — International Financial Intermediation</title>
   <style>
 :root {
+  color-scheme: light;
   --brand: #CC4E5C;
   --brand-hover: #B63E4C;
   --brand-solid: #CC4E5C;
   --brand-soft: #FEF4F5;
   --brand-border: #F5CCD1;
+  /* Primary & Cyber FZ Lighting Tokens (Light Mode) */
+  --primary: #CC4E5C;
+  --primary-rgb: 204, 78, 92;
+  --glow-strong: rgba(var(--primary-rgb), 0.16);
+  --glow-mid: rgba(var(--primary-rgb), 0.11);
+  --glow-soft: rgba(var(--primary-rgb), 0.08);
+  --glow-edge: rgba(var(--primary-rgb), 0.30);
+  --line-color: rgba(15, 23, 42, 0.045);
+  --arc-color: rgba(var(--primary-rgb), 0.34);
+  --arc-glow: rgba(var(--primary-rgb), 0.16);
+  --card-bg: rgba(0, 0, 0, 0.02);
+  --card-bg-hover: rgba(var(--primary-rgb), 0.032);
+  --card-border-top: rgba(var(--primary-rgb), 0.34);
+  --card-border-top-hover: rgba(var(--primary-rgb), 0.84);
+  --card-border-mid: rgba(15, 23, 42, 0.09);
+  --card-border-bot: rgba(15, 23, 42, 0.05);
+  --hover-border: rgba(var(--primary-rgb), 0.80);
+  --hover-ring: rgba(var(--primary-rgb), 0.34);
+  --hover-glow: rgba(var(--primary-rgb), 0.24);
+  --hook-bg: linear-gradient(90deg, rgba(var(--primary-rgb), 0.09) 0%, rgba(var(--primary-rgb), 0.04) 55%, rgba(var(--primary-rgb), 0.015) 100%);
+  --heading-grad: linear-gradient(180deg, #0F172A 12%, #475569 100%);
+  --btn-primary-grad: linear-gradient(108deg, #DA7683 0%, #CC4E5C 48%, #AE3947 100%);
+  --btn-primary-grad-hover: linear-gradient(108deg, #E28692 0%, #D35866 48%, #B63E4C 100%);
+  --btn-primary-shadow: 0 5px 18px rgba(var(--primary-rgb), 0.25);
+  --btn-primary-shadow-hover: 0 8px 26px rgba(var(--primary-rgb), 0.38), 0 0 14px rgba(var(--primary-rgb), 0.18);
+  --vignette-shadow: inset 0 0 36px rgba(255, 255, 255, 0.88);
+  --stage-glow: 0 10px 32px -10px rgba(var(--primary-rgb), 0.15);
+  /* Harmonious Accent Palette (Visual Explanation & Interactive Lab) */
+  --teal: #0F766E;
+  --teal-soft: #F0FDFA;
+  --teal-border: #99F6E4;
+  --violet: #6D28D9;
+  --violet-soft: #F5F3FF;
+  --violet-border: #DDD6FE;
+  --coral: #C2410C;
+  --coral-soft: #FFF7ED;
+  --coral-border: #FED7AA;
   --ink: #18181B;
   --ink-2: #3F3F46;
   --muted: #64748B;
-  --bg: #F8F9FA;
+  --bg: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-alt: #F1F5F9;
+  --surface-alt: #F6F8FA;
   --border: #E2E8F0;
   --border-strong: #CBD5E1;
   --success: #047857;
@@ -31,15 +69,15 @@
   --info: #1E40AF;
   --info-soft: #EFF6FF;
   --info-border: #BFDBFE;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
   --radius: 12px;
   --radius-sm: 8px;
   --sidebar-w: 296px;
   --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
   --font-mono: 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace;
   /* Theme-aware SVG diagram tokens */
-  --svg-stage-bg: #F8FAFC;
+  --svg-stage-bg: #FAFBFD;
   --svg-card: #FFFFFF;
   --svg-panel: #F8FAFC;
   --svg-ink: #18181B;
@@ -67,22 +105,72 @@
   --svg-red-bg: #FEF2F2;
   --svg-red-stroke: #DC2626;
   --svg-red-ink: #B91C1C;
+  --svg-teal-bg: #F0FDFA;
+  --svg-teal-stroke: #0D9488;
+  --svg-teal-ink: #115E59;
+  --svg-teal-solid: #0F766E;
+  --svg-violet-bg: #F5F3FF;
+  --svg-violet-stroke: #7C3AED;
+  --svg-violet-ink: #5B21B6;
+  --svg-violet-solid: #6D28D9;
+  --svg-coral-bg: #FFF7ED;
+  --svg-coral-stroke: #EA580C;
+  --svg-coral-ink: #9A3412;
+  --svg-coral-solid: #C2410C;
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --brand: #D95465;
   --brand-hover: #E36676;
   --brand-solid: #B53D4C;
   --brand-soft: rgba(217, 84, 101, 0.16);
   --brand-border: rgba(217, 84, 101, 0.42);
+  /* Primary & Cyber FZ Lighting Tokens (Dark Mode) */
+  --primary: #D95465;
+  --primary-rgb: 217, 84, 101;
+  --glow-strong: rgba(var(--primary-rgb), 0.30);
+  --glow-mid: rgba(var(--primary-rgb), 0.20);
+  --glow-soft: rgba(var(--primary-rgb), 0.14);
+  --glow-edge: rgba(var(--primary-rgb), 0.48);
+  --line-color: rgba(255, 255, 255, 0.045);
+  --arc-color: rgba(var(--primary-rgb), 0.56);
+  --arc-glow: rgba(var(--primary-rgb), 0.30);
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-bg-hover: rgba(255, 255, 255, 0.052);
+  --card-border-top: rgba(var(--primary-rgb), 0.46);
+  --card-border-top-hover: rgba(var(--primary-rgb), 0.94);
+  --card-border-mid: rgba(255, 255, 255, 0.09);
+  --card-border-bot: rgba(255, 255, 255, 0.04);
+  --hover-border: rgba(var(--primary-rgb), 0.92);
+  --hover-ring: rgba(var(--primary-rgb), 0.48);
+  --hover-glow: rgba(var(--primary-rgb), 0.38);
+  --hook-bg: linear-gradient(90deg, rgba(var(--primary-rgb), 0.16) 0%, rgba(var(--primary-rgb), 0.07) 58%, rgba(var(--primary-rgb), 0.03) 100%);
+  --heading-grad: linear-gradient(180deg, #FFFFFF 12%, #A1AEC1 100%);
+  --btn-primary-grad: linear-gradient(108deg, #E28E9A 0%, #C84B5B 48%, #9E303F 100%);
+  --btn-primary-grad-hover: linear-gradient(108deg, #ECA2AC 0%, #D95465 48%, #B53D4C 100%);
+  --btn-primary-shadow: 0 6px 22px rgba(var(--primary-rgb), 0.32);
+  --btn-primary-shadow-hover: 0 8px 34px rgba(var(--primary-rgb), 0.50), 0 0 20px rgba(var(--primary-rgb), 0.26);
+  --vignette-shadow: inset 0 0 46px rgba(4, 6, 10, 0.76);
+  --stage-glow: 0 14px 44px -10px rgba(var(--primary-rgb), 0.24);
+  /* Harmonious Accent Palette (Visual Explanation & Interactive Lab) */
+  --teal: #2DD4BF;
+  --teal-soft: rgba(45, 212, 191, 0.12);
+  --teal-border: rgba(45, 212, 191, 0.36);
+  --violet: #A78BFA;
+  --violet-soft: rgba(167, 139, 250, 0.13);
+  --violet-border: rgba(167, 139, 250, 0.38);
+  --coral: #FB923C;
+  --coral-soft: rgba(251, 146, 60, 0.13);
+  --coral-border: rgba(251, 146, 60, 0.38);
   --ink: #F1F5F9;
   --ink-2: #CBD5E1;
   --muted: #94A3B8;
-  --bg: #0B1120;
-  --surface: #111827;
-  --surface-alt: #1E293B;
-  --border: #273244;
-  --border-strong: #334155;
+  --bg: #07090E;
+  --surface: #0D1119;
+  --surface-alt: #151B28;
+  --border: #1F293B;
+  --border-strong: #313E54;
   --success: #34D399;
   --success-soft: rgba(16, 185, 129, 0.13);
   --success-border: rgba(52, 211, 153, 0.35);
@@ -95,37 +183,49 @@
   --info: #60A5FA;
   --info-soft: rgba(59, 130, 246, 0.14);
   --info-border: rgba(96, 165, 250, 0.35);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 8px 26px rgba(0, 0, 0, 0.46);
   /* Dark-mode SVG diagram tokens (no white backgrounds) */
-  --svg-stage-bg: #0F172A;
-  --svg-card: #172033;
-  --svg-panel: #131B2E;
+  --svg-stage-bg: #0B0F17;
+  --svg-card: #121826;
+  --svg-panel: #0E131F;
   --svg-ink: #F1F5F9;
   --svg-sub: #CBD5E1;
   --svg-muted: #94A3B8;
-  --svg-line: #334155;
+  --svg-line: #2B364B;
   --svg-axis: #94A3B8;
-  --svg-ring: #0F172A;
-  --svg-blue-bg: #172554;
+  --svg-ring: #0B0F17;
+  --svg-blue-bg: #14224A;
   --svg-blue-stroke: #60A5FA;
   --svg-blue-ink: #DBEAFE;
-  --svg-brand-bg: #3A1722;
+  --svg-brand-bg: #36141F;
   --svg-brand-stroke: #D95465;
   --svg-brand-ink: #FFE4E6;
   --svg-brand-solid: #B53D4C;
   --svg-brand-solid-2: #9E3240;
   --svg-brand-on: #FFFFFF;
   --svg-brand-sub: #FFE4E6;
-  --svg-green-bg: #083326;
+  --svg-green-bg: #072F23;
   --svg-green-stroke: #34D399;
   --svg-green-ink: #D1FAE5;
-  --svg-amber-bg: #3B2608;
+  --svg-amber-bg: #382307;
   --svg-amber-stroke: #FBBF24;
   --svg-amber-ink: #FEF3C7;
-  --svg-red-bg: #3D151B;
+  --svg-red-bg: #3B1319;
   --svg-red-stroke: #F87171;
   --svg-red-ink: #FEE2E2;
+  --svg-teal-bg: #092B2B;
+  --svg-teal-stroke: #2DD4BF;
+  --svg-teal-ink: #CCFBF1;
+  --svg-teal-solid: #0F766E;
+  --svg-violet-bg: #22173F;
+  --svg-violet-stroke: #A78BFA;
+  --svg-violet-ink: #EDE9FE;
+  --svg-violet-solid: #6D28D9;
+  --svg-coral-bg: #3A1A09;
+  --svg-coral-stroke: #FB923C;
+  --svg-coral-ink: #FFEDD5;
+  --svg-coral-solid: #C2410C;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -134,6 +234,7 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 body {
@@ -144,6 +245,7 @@ body {
   color: var(--ink);
   background: var(--bg);
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 a { color: var(--brand); text-decoration: none; }
@@ -416,9 +518,14 @@ button { cursor: pointer; }
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+  isolation: isolate;
 }
 
 .main-container {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
@@ -446,12 +553,16 @@ button { cursor: pointer; }
 }
 
 .page-title {
-  font-size: clamp(1.38rem, 2.2vw, 1.78rem);
-  font-weight: 700;
-  line-height: 1.28;
-  letter-spacing: -0.012em;
+  font-size: clamp(1.46rem, 2.3vw, 1.90rem);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.018em;
   margin: 0 0 12px;
   color: var(--ink);
+  background: var(--heading-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .meta-pills {
@@ -478,8 +589,38 @@ button { cursor: pointer; }
 .pill.info { background: var(--info-soft); color: var(--info); border-color: var(--info-border); }
 
 .section-block {
+  position: relative;
   margin-top: 38px;
+  padding-top: 22px;
   scroll-margin-top: 24px;
+  isolation: isolate;
+}
+.section-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 700px);
+  height: 120px;
+  background: radial-gradient(ellipse 68% 88% at 50% 0%, var(--glow-mid) 0%, var(--glow-soft) 45%, transparent 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+.section-block::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 6%;
+  right: 6%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--arc-color) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.section-block > * {
+  position: relative;
+  z-index: 1;
 }
 
 .section-heading {
@@ -490,27 +631,37 @@ button { cursor: pointer; }
   font-weight: 700;
   margin: 0 0 16px;
   padding-bottom: 10px;
-  border-bottom: 1.5px solid var(--border);
+  border-bottom: 1px solid var(--border);
   color: var(--ink);
+  background: var(--heading-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .section-letter {
   width: 26px; height: 26px;
   border-radius: 7px;
-  background: var(--brand-solid);
+  background: var(--btn-primary-grad);
   color: #FFFFFF;
+  -webkit-text-fill-color: #FFFFFF;
   font-size: 0.82rem;
   font-weight: 600;
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  box-shadow: 0 2px 10px var(--glow-mid);
 }
 
 .card {
-  background: var(--surface);
+  position: relative;
+  background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px 22px;
   box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
 }
 
 .btn {
@@ -518,33 +669,65 @@ button { cursor: pointer; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
-  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  border-radius: 999px;
   font-weight: 700;
   font-size: 0.94rem;
   border: 1px solid transparent;
-  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  transition: background 0.32s ease, border-color 0.32s ease, color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
 }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--brand-solid); color: #FFFFFF; }
-.btn-primary:hover { background: var(--brand-hover); }
-.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
-.btn-secondary:hover { border-color: var(--brand); color: var(--brand); }
-.btn-ghost { background: var(--surface-alt); color: var(--ink-2); }
-.btn-ghost:hover { color: var(--ink); background: var(--border); }
-.btn-sm { padding: 6px 12px; font-size: 0.84rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none; }
+.btn-primary {
+  background: var(--btn-primary-grad);
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(24, 8, 12, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), var(--btn-primary-shadow);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--btn-primary-grad-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.54), var(--btn-primary-shadow-hover);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--border-strong);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--glow-soft);
+  box-shadow: 0 0 18px var(--glow-soft), inset 0 0 10px var(--glow-soft);
+  transform: translateY(-1px);
+}
+.btn-ghost { background: var(--card-bg); color: var(--ink-2); border-color: var(--border); }
+.btn-ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--glow-edge); background: var(--card-bg-hover); }
+.btn-sm { padding: 6px 14px; font-size: 0.84rem; }
 
 /* ===== HOOK & OBJECTIVES ===== */
 .hook-box {
-  background: linear-gradient(135deg, var(--brand-soft), var(--surface));
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--hook-bg);
   border: 1px solid var(--brand-border);
-  border-left: 4px solid var(--brand);
+  border-left: 3.5px solid var(--primary);
   border-radius: var(--radius);
-  padding: 18px 20px;
-  margin-bottom: 18px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.32s ease, box-shadow 0.32s ease, background 0.32s ease;
+}
+.hook-box:hover {
+  border-color: var(--hover-border);
+  box-shadow: 0 0 0 1px var(--hover-ring), 0 0 22px -2px var(--hover-glow);
 }
 .hook-label {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -553,21 +736,26 @@ button { cursor: pointer; }
 }
 .hook-q {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 1.02rem;
+  font-style: italic;
   font-weight: 600;
   color: var(--ink);
 }
 
 .objectives-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid transparent;
   border-radius: var(--radius);
   padding: 18px 22px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .objectives-box h3 {
   margin: 0 0 10px;
   font-size: 1rem;
-  color: var(--ink);
+  font-weight: 700;
+  color: var(--primary);
 }
 .objectives-box ul {
   margin: 0;
@@ -697,11 +885,14 @@ button { cursor: pointer; }
 
 /* ===== VISUAL DIAGRAM CONTAINER ===== */
 .diagram-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid transparent;
   border-radius: var(--radius);
   padding: 20px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--stage-glow);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .diagram-toolbar {
   display: flex;
@@ -721,18 +912,24 @@ button { cursor: pointer; }
   color: var(--muted);
 }
 .svg-stage {
+  position: relative;
   width: 100%;
   overflow-x: auto;
-  background: var(--svg-stage-bg);
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 50%, var(--glow-soft) 0%, transparent 74%),
+    var(--svg-stage-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 14px;
+  padding: 16px;
+  box-shadow: var(--vignette-shadow), 0 0 28px -6px var(--glow-soft);
 }
 .svg-stage svg {
   display: block;
   margin: 0 auto;
   max-width: 100%;
   height: auto;
+  position: relative;
+  z-index: 1;
 }
 .svg-node {
   cursor: pointer;
@@ -758,8 +955,9 @@ button { cursor: pointer; }
 .diagram-detail {
   margin-top: 14px;
   padding: 14px 16px;
-  background: var(--brand-soft);
+  background: linear-gradient(120deg, var(--brand-soft) 0%, var(--violet-soft) 100%);
   border: 1px solid var(--brand-border);
+  border-left: 3.5px solid var(--primary);
   border-radius: var(--radius-sm);
   font-size: 0.94rem;
   color: var(--ink);
@@ -848,19 +1046,48 @@ button { cursor: pointer; }
 
 /* ===== INTERACTIVE LABS ===== */
 .lab-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid transparent;
   border-radius: var(--radius);
   padding: 22px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--stage-glow);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .lab-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 16px;
+  gap: 14px;
   margin-top: 14px;
 }
-.control-group { display: flex; flex-direction: column; gap: 6px; }
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.control-group:hover {
+  box-shadow: 0 4px 16px -6px var(--glow-soft);
+}
+/* Harmonious 4-color accent rhythm across lab controls (Primary, Teal, Violet, Coral) */
+.lab-grid .control-group:nth-child(4n+1) { --slider-accent: var(--primary); border-left-color: var(--primary); }
+.lab-grid .control-group:nth-child(4n+1) .control-val { color: var(--primary); }
+
+.lab-grid .control-group:nth-child(4n+2) { --slider-accent: var(--teal); border-left-color: var(--teal); background: linear-gradient(135deg, var(--teal-soft) 0%, var(--card-bg) 68%); }
+.lab-grid .control-group:nth-child(4n+2) .control-val { color: var(--teal); }
+
+.lab-grid .control-group:nth-child(4n+3) { --slider-accent: var(--violet); border-left-color: var(--violet); background: linear-gradient(135deg, var(--violet-soft) 0%, var(--card-bg) 68%); }
+.lab-grid .control-group:nth-child(4n+3) .control-val { color: var(--violet); }
+
+.lab-grid .control-group:nth-child(4n+4) { --slider-accent: var(--coral); border-left-color: var(--coral); background: linear-gradient(135deg, var(--coral-soft) 0%, var(--card-bg) 68%); }
+.lab-grid .control-group:nth-child(4n+4) .control-val { color: var(--coral); }
+
 .control-label {
   display: flex;
   justify-content: space-between;
@@ -874,9 +1101,42 @@ button { cursor: pointer; }
   color: var(--brand);
 }
 input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  accent-color: var(--brand);
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  outline: none;
   cursor: pointer;
+  margin-top: auto;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--slider-accent, var(--primary));
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--slider-accent, var(--primary)), 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--slider-accent, var(--primary));
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--slider-accent, var(--primary));
 }
 .kpi-grid {
   display: grid;
@@ -887,9 +1147,35 @@ input[type="range"] {
 .kpi-box {
   background: var(--surface-alt);
   border: 1px solid var(--border);
+  border-top: 2.5px solid var(--teal);
   border-radius: var(--radius-sm);
   padding: 12px 14px;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
+.kpi-box:not(.good):not(.bad):not(.warn):nth-child(4n+1) {
+  background: var(--teal-soft);
+  border-color: var(--teal-border);
+  border-top-color: var(--teal);
+}
+.kpi-box:not(.good):not(.bad):not(.warn):nth-child(4n+1) .kpi-num { color: var(--teal); }
+.kpi-box:not(.good):not(.bad):not(.warn):nth-child(4n+2) {
+  background: var(--violet-soft);
+  border-color: var(--violet-border);
+  border-top-color: var(--violet);
+}
+.kpi-box:not(.good):not(.bad):not(.warn):nth-child(4n+2) .kpi-num { color: var(--violet); }
+.kpi-box:not(.good):not(.bad):not(.warn):nth-child(4n+3) {
+  background: var(--coral-soft);
+  border-color: var(--coral-border);
+  border-top-color: var(--coral);
+}
+.kpi-box:not(.good):not(.bad):not(.warn):nth-child(4n+3) .kpi-num { color: var(--coral); }
+.kpi-box:not(.good):not(.bad):not(.warn):nth-child(4n+4) {
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+  border-top-color: var(--primary);
+}
+.kpi-box:not(.good):not(.bad):not(.warn):nth-child(4n+4) .kpi-num { color: var(--primary); }
 .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
 .kpi-num {
   font-size: 1.25rem;
@@ -898,19 +1184,20 @@ input[type="range"] {
   color: var(--ink);
   margin-top: 2px;
 }
-.kpi-box.good { background: var(--success-soft); border-color: var(--success-border); }
+.kpi-box.good { background: var(--success-soft); border-color: var(--success-border); border-top-color: var(--success); }
 .kpi-box.good .kpi-num { color: var(--success); }
-.kpi-box.bad { background: var(--danger-soft); border-color: var(--danger-border); }
+.kpi-box.bad { background: var(--danger-soft); border-color: var(--danger-border); border-top-color: var(--danger); }
 .kpi-box.bad .kpi-num { color: var(--danger); }
-.kpi-box.warn { background: var(--warn-soft); border-color: var(--warn-border); }
+.kpi-box.warn { background: var(--warn-soft); border-color: var(--warn-border); border-top-color: var(--warn); }
 .kpi-box.warn .kpi-num { color: var(--warn); }
 
 .lab-insight {
   margin-top: 14px;
-  padding: 12px 15px;
+  padding: 13px 16px;
   border-radius: var(--radius-sm);
-  background: var(--info-soft);
-  border: 1px solid var(--info-border);
+  background: linear-gradient(120deg, var(--teal-soft) 0%, var(--violet-soft) 100%);
+  border: 1px solid var(--teal-border);
+  border-left: 3.5px solid var(--teal);
   font-size: 0.92rem;
   color: var(--ink);
 }
@@ -921,8 +1208,10 @@ input[type="range"] {
   position: relative;
   min-height: 175px;
   border-radius: var(--radius);
-  border: 1.5px solid var(--brand-border);
-  background: var(--surface-alt);
+  border: 1.5px solid var(--violet-border);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 100%, var(--glow-soft) 0%, transparent 72%),
+    linear-gradient(145deg, var(--violet-soft) 0%, var(--card-bg) 52%, var(--teal-soft) 100%);
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -930,13 +1219,20 @@ input[type="range"] {
   align-items: center;
   text-align: center;
   cursor: pointer;
-  transition: transform 0.2s, border-color 0.2s;
+  transition: transform 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
 }
-.flashcard:hover { border-color: var(--brand); }
+.flashcard:hover {
+  border-color: var(--hover-border);
+  box-shadow: 0 0 0 1px var(--hover-ring), 0 0 26px -2px var(--hover-glow);
+}
 .flashcard-badge {
   position: absolute; top: 12px; left: 14px;
   font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-  color: var(--brand); letter-spacing: 0.05em;
+  color: var(--violet); letter-spacing: 0.05em;
+  background: var(--violet-soft);
+  border: 1px solid var(--violet-border);
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 .flashcard-text { font-size: 1.05rem; font-weight: 600; color: var(--ink); }
 .flashcard-nav {
@@ -947,20 +1243,24 @@ input[type="range"] {
   display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0;
 }
 .sim-choice {
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
+  padding: 8px 15px;
+  border-radius: 999px;
   border: 1.5px solid var(--border-strong);
-  background: var(--surface);
+  background: transparent;
   color: var(--ink);
   font-weight: 600;
   font-size: 0.9rem;
-  transition: all 0.15s;
+  transition: all 0.3s ease;
 }
-.sim-choice:hover { border-color: var(--brand); }
+.sim-choice:nth-child(4n+1):hover:not(.active) { border-color: var(--primary); color: var(--primary); background: var(--brand-soft); }
+.sim-choice:nth-child(4n+2):hover:not(.active) { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); }
+.sim-choice:nth-child(4n+3):hover:not(.active) { border-color: var(--violet); color: var(--violet); background: var(--violet-soft); }
+.sim-choice:nth-child(4n+4):hover:not(.active) { border-color: var(--coral); color: var(--coral); background: var(--coral-soft); }
 .sim-choice.active {
-  background: var(--brand-solid);
-  border-color: var(--brand-solid);
+  background: var(--btn-primary-grad);
+  border-color: transparent;
   color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), var(--btn-primary-shadow);
 }
 
 .match-grid {
@@ -972,17 +1272,31 @@ input[type="range"] {
 .match-col { display: grid; gap: 8px; }
 .match-btn {
   text-align: left;
-  padding: 10px 12px;
+  padding: 10px 13px;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--border);
-  background: var(--surface);
+  background: var(--card-bg);
   color: var(--ink);
   font-size: 0.9rem;
-  transition: all 0.15s;
+  transition: all 0.28s ease;
 }
-.match-btn.selected { border-color: var(--brand); background: var(--brand-soft); }
-.match-btn.matched { border-color: var(--success); background: var(--success-soft); color: var(--success); cursor: default; }
-.match-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+.match-col:first-child .match-btn:not(.matched):not(.selected):not(.wrong) {
+  border-left: 3.5px solid var(--violet);
+}
+.match-col:first-child .match-btn:not(.matched):not(.selected):not(.wrong):hover {
+  border-color: var(--violet);
+  background: var(--violet-soft);
+}
+.match-col:last-child .match-btn:not(.matched):not(.selected):not(.wrong) {
+  border-left: 3.5px solid var(--teal);
+}
+.match-col:last-child .match-btn:not(.matched):not(.selected):not(.wrong):hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+.match-btn.selected { border-color: var(--primary); border-left-width: 3.5px; background: var(--brand-soft); box-shadow: 0 0 16px -4px var(--glow-mid); }
+.match-btn.matched { border-color: var(--success); border-left: 3.5px solid var(--success); background: var(--success-soft); color: var(--success); cursor: default; }
+.match-btn.wrong { border-color: var(--coral); border-left: 3.5px solid var(--coral); background: var(--coral-soft); }
 
 /* ===== QUICK CHECK & MASTERY QUIZ ===== */
 .quiz-box {
@@ -1097,13 +1411,161 @@ input[type="range"] {
   flex-wrap: wrap;
 }
 
-/* ===== HOME & ROADMAP ===== */
+/* ===== HOME HERO BOX (Preserved Contained Spotlight + Grid + Arc) ===== */
 .hero-card {
-  background: linear-gradient(135deg, var(--surface) 55%, var(--brand-soft));
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--card-bg);
   border: 1px solid var(--border);
+  border-top-color: var(--card-border-top);
   border-radius: 16px;
-  padding: 30px 28px;
-  box-shadow: var(--shadow-md);
+  padding: 32px 28px;
+  box-shadow: var(--stage-glow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.hero-card:hover {
+  border-color: var(--hover-border);
+  box-shadow: 0 0 0 1px var(--hover-ring), 0 0 28px -2px var(--hover-glow), var(--stage-glow);
+}
+/* Hero Spotlight + subtle vertical architectural lines (strictly inside hero box) */
+.hero-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 106%, var(--glow-strong) 0%, var(--glow-mid) 36%, transparent 72%),
+    repeating-linear-gradient(90deg, transparent 0 79px, var(--line-color) 79px 80px);
+  pointer-events: none;
+  z-index: 0;
+}
+/* Thin glowing horizon arc running horizontally across hero spotlight */
+.hero-card::after {
+  content: '';
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  bottom: -245px;
+  height: 320px;
+  border-radius: 50%;
+  border-top: 1.5px solid var(--arc-color);
+  box-shadow:
+    0 -6px 26px var(--arc-glow),
+    inset 0 10px 30px var(--glow-soft);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== SUBPAGE HEADERS (Lessons W1–W11, Formulas & Glossary, Mastery Quiz) ===== */
+article > header#sec-a,
+.main-container > header {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+  padding: 26px 22px 10px;
+}
+.main-container > header {
+  padding: 26px 22px 20px;
+  margin-bottom: 14px;
+}
+article > header#sec-a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 8px;
+}
+/* Soft fading top-center spotlight + vertical lines (frameless, no outer box border) */
+article > header#sec-a::before,
+.main-container > header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 76% 68% at 50% 0%, var(--glow-mid) 0%, var(--glow-soft) 45%, transparent 80%),
+    repeating-linear-gradient(90deg, transparent 0 79px, var(--line-color) 79px 80px);
+  -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 18%, #000 32%, transparent 98%);
+  mask-image: radial-gradient(ellipse 92% 92% at 50% 18%, #000 32%, transparent 98%);
+  pointer-events: none;
+  z-index: 0;
+}
+/* Subtle top luminous edge line fading smoothly to both sides */
+article > header#sec-a::after,
+.main-container > header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 4%;
+  right: 4%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--arc-color) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+article > header#sec-a > *,
+.main-container > header > * {
+  position: relative;
+  z-index: 1;
+}
+article > header#sec-a .eyebrow,
+.main-container > header .eyebrow {
+  order: 1;
+  margin-bottom: 0;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.main-container > header .eyebrow {
+  margin-bottom: 12px;
+}
+article > header#sec-a .meta-pills {
+  order: 2;
+  margin-bottom: 0;
+  align-items: center;
+}
+article > header#sec-a .meta-pills .pill {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+}
+article > header#sec-a .meta-pills .pill.success {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+article > header#sec-a .page-title {
+  order: 3;
+  flex-basis: 100%;
+  width: 100%;
+  margin: 10px 0 14px;
+}
+article > header#sec-a .hook-box {
+  order: 4;
+  flex-basis: 100%;
+  width: 100%;
+  margin-bottom: 12px;
+}
+article > header#sec-a .objectives-box {
+  order: 5;
+  flex-basis: 100%;
+  width: 100%;
 }
 .hero-actions {
   display: flex;
@@ -1118,10 +1580,13 @@ input[type="range"] {
   margin-top: 22px;
 }
 .stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid transparent;
   border-radius: var(--radius);
   padding: 16px 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 .stat-num { font-size: 1.6rem; font-weight: 800; font-family: var(--font-mono); color: var(--brand); }
 .stat-lbl { font-size: 0.85rem; color: var(--muted); }
@@ -1132,11 +1597,13 @@ input[type="range"] {
   margin-top: 16px;
 }
 .track-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--brand);
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid transparent;
   border-radius: var(--radius);
   padding: 18px 20px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .track-card-head {
   display: flex;
@@ -1159,12 +1626,16 @@ input[type="range"] {
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--card-bg);
   color: var(--ink);
   text-align: left;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color 0.32s ease, background 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
 }
-.roadmap-lesson-btn:hover { border-color: var(--brand); background: var(--brand-soft); }
+.roadmap-lesson-btn:hover {
+  border-color: var(--hover-border);
+  background: var(--card-bg-hover);
+  box-shadow: 0 0 0 1px var(--hover-ring), 0 0 22px -2px var(--hover-glow);
+}
 
 .study-steps {
   display: grid;
@@ -1173,11 +1644,14 @@ input[type="range"] {
   margin-top: 14px;
 }
 .study-step {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   padding: 14px;
   font-size: 0.9rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .study-step strong { display: block; color: var(--brand); margin-bottom: 4px; }
 
@@ -1385,6 +1859,129 @@ input[type="range"] {
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 
+/* ===== CYBER FZ UNIFIED GRADIENT-BORDER CARDS & HOVER GLOW ===== */
+.card:not([style*="warn-border"]),
+.concept-card,
+.track-card,
+.stat-card,
+.formula-card,
+.example-card,
+.quiz-box,
+.objectives-box,
+.summary-box,
+.study-step,
+.lab-card,
+.diagram-box,
+.mq-topbar {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid transparent;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+.summary-box {
+  border-left: 3.5px solid var(--primary);
+}
+.card:not([style*="warn-border"])::before,
+.concept-card::before,
+.track-card::before,
+.stat-card::before,
+.formula-card::before,
+.example-card::before,
+.quiz-box::before,
+.objectives-box::before,
+.summary-box::before,
+.study-step::before,
+.lab-card::before,
+.diagram-box::before,
+.mq-topbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(155deg, var(--card-border-top) 0%, var(--card-border-mid) 38%, var(--card-border-bot) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.35s ease, opacity 0.35s ease;
+}
+.card:not([style*="warn-border"]):hover,
+.concept-card:hover,
+.track-card:hover,
+.stat-card:hover,
+.formula-card:hover,
+.example-card:hover,
+.quiz-box:hover,
+.objectives-box:hover,
+.summary-box:hover,
+.study-step:hover,
+.lab-card:hover,
+.diagram-box:hover,
+.mq-topbar:hover {
+  background: var(--card-bg-hover);
+  box-shadow: 0 0 0 1px var(--hover-ring), 0 0 26px -2px var(--hover-glow), 0 10px 28px -8px var(--glow-mid);
+}
+/* Core Concept cards: gentle upward lift + stronger border glow on hover */
+.concept-card:hover {
+  z-index: 10;
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px var(--hover-ring), 0 0 30px -2px var(--hover-glow), 0 16px 34px -8px var(--glow-mid);
+}
+.card:not([style*="warn-border"]):hover::before,
+.concept-card:hover::before,
+.track-card:hover::before,
+.stat-card:hover::before,
+.formula-card:hover::before,
+.example-card:hover::before,
+.quiz-box:hover::before,
+.objectives-box:hover::before,
+.summary-box:hover::before,
+.study-step:hover::before,
+.lab-card:hover::before,
+.diagram-box:hover::before,
+.mq-topbar:hover::before {
+  background: linear-gradient(155deg, var(--card-border-top-hover) 0%, var(--hover-ring) 52%, var(--glow-mid) 100%);
+}
+/* Stronger glowing border on hover across interactive controls site-wide */
+.opt-btn:hover:not(:disabled),
+.chip:hover:not(.active),
+.mq-dot:hover:not(.answered),
+.lesson-jump:hover {
+  border-color: var(--hover-border);
+  box-shadow: 0 0 0 1px var(--hover-ring), 0 0 18px -2px var(--hover-glow);
+}
+.control-group:hover,
+.kpi-box:hover {
+  border-color: var(--hover-border);
+  box-shadow: 0 0 0 1px var(--hover-ring), 0 0 20px -3px var(--hover-glow);
+}
+.match-btn:hover:not(.matched) {
+  box-shadow: 0 0 0 1px var(--hover-ring), 0 0 18px -3px var(--hover-glow);
+}
+.sim-choice:hover:not(.active) {
+  box-shadow: 0 0 0 1px var(--hover-ring), 0 0 18px -3px var(--hover-glow);
+}
+.nav-item:hover:not(.active) {
+  border-left-color: var(--hover-border);
+  box-shadow: inset 0 0 0 1px var(--hover-ring), 0 0 14px -4px var(--hover-glow);
+}
+.glossary-table-wrap {
+  border-radius: var(--radius);
+  box-shadow: var(--stage-glow);
+}
+.glossary-table {
+  background: var(--card-bg);
+}
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 960px) {
   .sidebar { transform: translateX(-100%); }
@@ -1392,6 +1989,11 @@ input[type="range"] {
   .mobile-bar { display: flex; }
   .main-wrap { margin-left: 0; }
   .main-container { padding: 24px 18px 48px; }
+  .hero-card { padding: 24px 18px; }
+  .hero-card::after { left: -24%; right: -24%; bottom: -268px; height: 300px; }
+  article > header#sec-a,
+  .main-container > header { padding: 20px 12px 10px; }
+  .section-block::before { height: 85px; }
   .site-footer { padding: 20px 18px; }
   .match-grid { grid-template-columns: 1fr; }
   .bar-row { grid-template-columns: 1fr; gap: 4px; }
@@ -1399,6 +2001,7 @@ input[type="range"] {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .btn:hover, .concept-card:hover, .flashcard:hover, .roadmap-lesson-btn:hover { transform: none !important; }
 }
 
   </style>
@@ -3230,8 +3833,8 @@ DIAGRAM_RENDERERS.w1 = function(slot) {
           </defs>
           <!-- Top Flow: Transformation -->
           <g class="svg-node ${active === 'savers' ? 'selected' : ''}" data-node="savers">
-            <rect x="18" y="18" width="185" height="118" rx="12" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-stroke)" stroke-width="1.8"/>
-            <text x="110" y="45" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-blue-ink)">${state.lang === 'vi' ? 'NGƯỜI GỬI TIỀN' : 'SMALL SAVERS'}</text>
+            <rect x="18" y="18" width="185" height="118" rx="12" fill="var(--svg-teal-bg)" stroke="var(--svg-teal-stroke)" stroke-width="1.8"/>
+            <text x="110" y="45" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-teal-ink)">${state.lang === 'vi' ? 'NGƯỜI GỬI TIỀN' : 'SMALL SAVERS'}</text>
             <text x="110" y="68" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">${state.lang === 'vi' ? 'Gửi 1 (3 năm)' : 'Saver 1 (3-yr deposit)'}</text>
             <text x="110" y="88" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">${state.lang === 'vi' ? 'Gửi 2 (3 năm)' : 'Saver 2 (3-yr deposit)'}</text>
             <text x="110" y="108" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">${state.lang === 'vi' ? 'Gửi 3 (4 năm)' : 'Saver 3 (4-yr deposit)'}</text>
@@ -3243,39 +3846,39 @@ DIAGRAM_RENDERERS.w1 = function(slot) {
             <text x="380" y="66" text-anchor="middle" font-size="11.5" fill="var(--svg-ink)">• Size &amp; Maturity Transform</text>
             <text x="380" y="86" text-anchor="middle" font-size="11.5" fill="var(--svg-ink)">• Screening &amp; Monitoring</text>
             <text x="380" y="106" text-anchor="middle" font-size="11.5" fill="var(--svg-ink)">• Economies of Scale &amp; Scope</text>
-            <text x="380" y="126" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-green-ink)">${state.lang === 'vi' ? 'Giám sát: SBV · Basel III · DIV' : 'Regulated: CAR · LCR · DIV'}</text>
+            <text x="380" y="126" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-teal-ink)">${state.lang === 'vi' ? 'Giám sát: SBV · Basel III · DIV' : 'Regulated: CAR · LCR · DIV'}</text>
           </g>
           <line x1="496" y1="77" x2="552" y2="77" stroke="var(--svg-brand-stroke)" stroke-width="2.5" marker-end="url(#arr-w1)"/>
           <g class="svg-node ${active === 'borrowers' ? 'selected' : ''}" data-node="borrowers">
-            <rect x="558" y="18" width="184" height="118" rx="12" fill="var(--svg-green-bg)" stroke="var(--svg-green-stroke)" stroke-width="1.8"/>
-            <text x="650" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-green-ink)">${state.lang === 'vi' ? 'NGƯỜI ĐI VAY' : 'BORROWERS'}</text>
+            <rect x="558" y="18" width="184" height="118" rx="12" fill="var(--svg-violet-bg)" stroke="var(--svg-violet-stroke)" stroke-width="1.8"/>
+            <text x="650" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-violet-ink)">${state.lang === 'vi' ? 'NGƯỜI ĐI VAY' : 'BORROWERS'}</text>
             <text x="650" y="74" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">${state.lang === 'vi' ? 'Khoản vay mua nhà' : '10-year Mortgage'}</text>
             <text x="650" y="94" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">${state.lang === 'vi' ? '10 năm (quy mô lớn)' : '& Corporate Loans'}</text>
-            <text x="650" y="116" text-anchor="middle" font-size="11" fill="var(--svg-green-ink)">${state.lang === 'vi' ? 'Đầu tư & tăng trưởng' : 'Growth & Investment'}</text>
+            <text x="650" y="116" text-anchor="middle" font-size="11" fill="var(--svg-violet-ink)">${state.lang === 'vi' ? 'Đầu tư & tăng trưởng' : 'Growth & Investment'}</text>
           </g>
 
           <!-- Bottom Evolution Timeline -->
           <text x="20" y="182" font-size="12" font-weight="600" fill="var(--svg-muted)">${state.lang === 'vi' ? 'DÒNG THỜI GIAN TIẾN HÓA (BẤM ĐỂ XEM):' : 'EVOLUTION TIMELINE (CLICK STAGES):'}</text>
           <line x1="100" y1="226" x2="660" y2="226" stroke="var(--svg-line)" stroke-width="3"/>
           <g class="svg-node ${active === 'evo1' ? 'selected' : ''}" data-node="evo1">
-            <rect x="20" y="198" width="155" height="60" rx="10" fill="var(--svg-card)" stroke="var(--svg-axis)" stroke-width="1.6"/>
-            <text x="97" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-ink)">1. Traditional</text>
-            <text x="97" y="242" text-anchor="middle" font-size="11" fill="var(--svg-muted)">Banking</text>
+            <rect x="20" y="198" width="155" height="60" rx="10" fill="var(--svg-teal-bg)" stroke="var(--svg-teal-stroke)" stroke-width="1.6"/>
+            <text x="97" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-teal-ink)">1. Traditional</text>
+            <text x="97" y="242" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Banking</text>
           </g>
           <g class="svg-node ${active === 'evo2' ? 'selected' : ''}" data-node="evo2">
-            <rect x="208" y="198" width="155" height="60" rx="10" fill="var(--svg-card)" stroke="var(--svg-axis)" stroke-width="1.6"/>
-            <text x="285" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-ink)">2. Market-Based</text>
-            <text x="285" y="242" text-anchor="middle" font-size="11" fill="var(--svg-muted)">Funds &amp; Bonds</text>
+            <rect x="208" y="198" width="155" height="60" rx="10" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-stroke)" stroke-width="1.6"/>
+            <text x="285" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-blue-ink)">2. Market-Based</text>
+            <text x="285" y="242" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Funds &amp; Bonds</text>
           </g>
           <g class="svg-node ${active === 'evo3' ? 'selected' : ''}" data-node="evo3">
-            <rect x="396" y="198" width="155" height="60" rx="10" fill="var(--svg-card)" stroke="var(--svg-axis)" stroke-width="1.6"/>
-            <text x="473" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-ink)">3. Shadow Banking</text>
-            <text x="473" y="242" text-anchor="middle" font-size="11" fill="var(--svg-muted)">Non-bank Credit</text>
+            <rect x="396" y="198" width="155" height="60" rx="10" fill="var(--svg-coral-bg)" stroke="var(--svg-coral-stroke)" stroke-width="1.6"/>
+            <text x="473" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-coral-ink)">3. Shadow Banking</text>
+            <text x="473" y="242" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Non-bank Credit</text>
           </g>
           <g class="svg-node ${active === 'evo4' ? 'selected' : ''}" data-node="evo4">
-            <rect x="584" y="198" width="156" height="60" rx="10" fill="var(--svg-card)" stroke="var(--svg-axis)" stroke-width="1.6"/>
-            <text x="662" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-brand-ink)">4. FinTech</text>
-            <text x="662" y="242" text-anchor="middle" font-size="11" fill="var(--svg-muted)">E-wallets &amp; Digital</text>
+            <rect x="584" y="198" width="156" height="60" rx="10" fill="var(--svg-violet-bg)" stroke="var(--svg-violet-stroke)" stroke-width="1.6"/>
+            <text x="662" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-violet-ink)">4. FinTech</text>
+            <text x="662" y="242" text-anchor="middle" font-size="11" fill="var(--svg-sub)">E-wallets &amp; Digital</text>
           </g>
         </svg>
       </div>
@@ -3576,8 +4179,8 @@ DIAGRAM_RENDERERS.w2 = function(slot) {
       <div class="svg-stage">
         <svg viewBox="0 0 740 215" role="img" aria-label="SBV plus minus 5 percent trading band diagram">
           <!-- Allowed Band -->
-          <rect x="75" y="45" width="540" height="82" rx="10" fill="var(--svg-green-bg)" stroke="var(--svg-green-stroke)" stroke-dasharray="6,4" stroke-width="1.6" pointer-events="none"/>
-          <text x="345" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-green-ink)" pointer-events="none">${state.lang === 'vi' ? 'VÙNG NIÊM YẾT HỢP LỆ (±5%)' : 'LEGAL BANK QUOTING BAND (±5%)'}</text>
+          <rect x="75" y="45" width="540" height="82" rx="10" fill="var(--svg-teal-bg)" stroke="var(--svg-teal-stroke)" stroke-dasharray="6,4" stroke-width="1.6" pointer-events="none"/>
+          <text x="345" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-teal-ink)" pointer-events="none">${state.lang === 'vi' ? 'VÙNG NIÊM YẾT HỢP LỆ (±5%)' : 'LEGAL BANK QUOTING BAND (±5%)'}</text>
           <!-- Forbidden Zone -->
           <rect x="615" y="45" width="110" height="82" rx="8" fill="var(--svg-red-bg)" stroke="var(--svg-red-stroke)" stroke-width="1.5" pointer-events="none"/>
           <text x="670" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-red-ink)" pointer-events="none">${state.lang === 'vi' ? 'VƯỢT TRẦN' : 'PROHIBITED'}</text>
@@ -3588,8 +4191,8 @@ DIAGRAM_RENDERERS.w2 = function(slot) {
 
           <g class="svg-node ${active === 'floor' ? 'selected' : ''}" data-pt="floor">
             <rect class="svg-hit" x="52" y="62" width="76" height="114" fill="transparent"/>
-            <circle cx="90" cy="90" r="14" fill="var(--svg-blue-stroke)" stroke="var(--svg-ring)" stroke-width="2"/>
-            <text x="90" y="148" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-blue-ink)">23,940</text>
+            <circle cx="90" cy="90" r="14" fill="var(--svg-violet-stroke)" stroke="var(--svg-ring)" stroke-width="2"/>
+            <text x="90" y="148" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-violet-ink)">23,940</text>
             <text x="90" y="166" text-anchor="middle" font-size="11" fill="var(--svg-muted)">${state.lang === 'vi' ? 'Sàn (−5%)' : 'Floor (−5%)'}</text>
           </g>
           <g class="svg-node ${active === 'central' ? 'selected' : ''}" data-pt="central">
@@ -3600,14 +4203,14 @@ DIAGRAM_RENDERERS.w2 = function(slot) {
           </g>
           <g class="svg-node ${active === 'market' ? 'selected' : ''}" data-pt="market">
             <rect class="svg-hit" x="507" y="62" width="76" height="114" fill="transparent"/>
-            <circle cx="545" cy="90" r="13" fill="var(--svg-amber-stroke)" stroke="var(--svg-ring)" stroke-width="2"/>
-            <text x="545" y="148" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-amber-ink)">26,340</text>
+            <circle cx="545" cy="90" r="13" fill="var(--svg-coral-stroke)" stroke="var(--svg-ring)" stroke-width="2"/>
+            <text x="545" y="148" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-coral-ink)">26,340</text>
             <text x="545" y="166" text-anchor="middle" font-size="11" fill="var(--svg-muted)">${state.lang === 'vi' ? 'Bán NHTM' : 'Bank Sell'}</text>
           </g>
           <g class="svg-node ${active === 'ceiling' ? 'selected' : ''}" data-pt="ceiling">
             <rect class="svg-hit" x="572" y="62" width="76" height="134" fill="transparent"/>
-            <circle cx="605" cy="90" r="14" fill="var(--svg-green-stroke)" stroke="var(--svg-ring)" stroke-width="2"/>
-            <text x="605" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-green-ink)">26,460 (${state.lang === 'vi' ? 'Trần +5%' : 'Ceiling +5%'})</text>
+            <circle cx="605" cy="90" r="14" fill="var(--svg-teal-stroke)" stroke="var(--svg-ring)" stroke-width="2"/>
+            <text x="605" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-teal-ink)">26,460 (${state.lang === 'vi' ? 'Trần +5%' : 'Ceiling +5%'})</text>
           </g>
         </svg>
       </div>
@@ -3911,29 +4514,30 @@ DIAGRAM_RENDERERS.w3 = function(slot) {
           ${steps.map((st, i) => {
             const x = 14 + i * 150;
             const isAct = i === cur;
-            const isPast = i < cur;
-            const fill = isAct ? 'var(--svg-brand-solid)' : (isPast ? 'var(--svg-brand-bg)' : 'var(--svg-card)');
-            const stroke = isAct || isPast ? 'var(--svg-brand-stroke)' : 'var(--svg-line)';
-            const txt = isAct ? 'var(--svg-brand-on)' : 'var(--svg-ink)';
+            const palettes = ['teal', 'violet', 'amber', 'coral', 'brand'];
+            const pal = palettes[i % palettes.length];
+            const fill = isAct ? 'var(--svg-brand-solid)' : `var(--svg-${pal}-bg)`;
+            const stroke = isAct ? 'var(--svg-brand-stroke)' : `var(--svg-${pal}-stroke)`;
+            const txt = isAct ? 'var(--svg-brand-on)' : `var(--svg-${pal}-ink)`;
             return `
               <g class="svg-node ${isAct ? 'selected' : ''}" data-w3s="${i}">
                 <rect x="${x}" y="22" width="128" height="74" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${isAct ? 2.5 : 1.6}"/>
                 <text x="${x + 64}" y="55" text-anchor="middle" font-size="12" font-weight="600" fill="${txt}">${st.label}</text>
-                <text x="${x + 64}" y="76" text-anchor="middle" font-size="10.5" fill="${isAct ? 'var(--svg-brand-sub)' : 'var(--svg-muted)'}">${state.lang === 'vi' ? 'Bấm xem' : 'Click'}</text>
+                <text x="${x + 64}" y="76" text-anchor="middle" font-size="10.5" fill="${isAct ? 'var(--svg-brand-sub)' : 'var(--svg-sub)'}">${state.lang === 'vi' ? 'Bấm xem' : 'Click'}</text>
               </g>
               ${i < 4 ? `<line x1="${x + 130}" y1="59" x2="${x + 148}" y2="59" stroke="var(--svg-brand-stroke)" stroke-width="2" marker-end="url(#arr-w3)"/>` : ''}
             `;
           }).join('')}
           <!-- Historical Monetary Regimes strip -->
           <text x="16" y="132" font-size="11.5" font-weight="600" fill="var(--svg-muted)">${state.lang === 'vi' ? '3 KỶ NGUYÊN HỆ THỐNG TIỀN TỆ (SLIDE 25):' : '3 MONETARY SYSTEM ERAS (SLIDE 25):'}</text>
-          <rect x="16" y="144" width="225" height="58" rx="8" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-stroke)" stroke-width="1.3"/>
-          <text x="128" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-blue-ink)">1870–1914 · Gold Standard</text>
+          <rect x="16" y="144" width="225" height="58" rx="8" fill="var(--svg-coral-bg)" stroke="var(--svg-coral-stroke)" stroke-width="1.3"/>
+          <text x="128" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-coral-ink)">1870–1914 · Gold Standard</text>
           <text x="128" y="187" text-anchor="middle" font-size="11" fill="var(--svg-sub)">FX rule: Fixed to gold</text>
-          <rect x="266" y="144" width="225" height="58" rx="8" fill="var(--svg-amber-bg)" stroke="var(--svg-amber-stroke)" stroke-width="1.3"/>
-          <text x="378" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-amber-ink)">1944–1971 · Bretton Woods</text>
+          <rect x="266" y="144" width="225" height="58" rx="8" fill="var(--svg-violet-bg)" stroke="var(--svg-violet-stroke)" stroke-width="1.3"/>
+          <text x="378" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-violet-ink)">1944–1971 · Bretton Woods</text>
           <text x="378" y="187" text-anchor="middle" font-size="11" fill="var(--svg-sub)">FX rule: USD at $35/oz</text>
-          <rect x="516" y="144" width="228" height="58" rx="8" fill="var(--svg-green-bg)" stroke="var(--svg-green-stroke)" stroke-width="1.3"/>
-          <text x="630" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-green-ink)">1973–Now · Managed Float</text>
+          <rect x="516" y="144" width="228" height="58" rx="8" fill="var(--svg-teal-bg)" stroke="var(--svg-teal-stroke)" stroke-width="1.3"/>
+          <text x="630" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-teal-ink)">1973–Now · Managed Float</text>
           <text x="630" y="187" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Free capital + Sterilized OMO</text>
         </svg>
       </div>
@@ -4248,8 +4852,8 @@ DIAGRAM_RENDERERS.w4 = function(slot) {
           <line x1="630" y1="70" x2="630" y2="86" stroke="var(--svg-axis)" stroke-width="2"/>
 
           <g class="svg-node ${active === 'econ' ? 'selected' : ''}" data-w4="econ">
-            <rect x="28" y="86" width="204" height="62" rx="10" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-stroke)" stroke-width="1.6"/>
-            <text x="130" y="112" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-blue-ink)">Economic Risk (43%)</text>
+            <rect x="28" y="86" width="204" height="62" rx="10" fill="var(--svg-teal-bg)" stroke="var(--svg-teal-stroke)" stroke-width="1.6"/>
+            <text x="130" y="112" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-teal-ink)">Economic Risk (43%)</text>
             <text x="130" y="133" text-anchor="middle" font-size="11" fill="var(--svg-sub)">↳ Sovereign Risk</text>
           </g>
           <g class="svg-node ${active === 'pol' ? 'selected' : ''}" data-w4="pol">
@@ -4258,26 +4862,26 @@ DIAGRAM_RENDERERS.w4 = function(slot) {
             <text x="380" y="133" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Macro &amp; Micro (5 sources)</text>
           </g>
           <g class="svg-node ${active === 'struct' ? 'selected' : ''}" data-w4="struct">
-            <rect x="528" y="86" width="204" height="62" rx="10" fill="var(--svg-green-bg)" stroke="var(--svg-green-stroke)" stroke-width="1.6"/>
-            <text x="630" y="112" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-green-ink)">Structural Risk (14%)</text>
+            <rect x="528" y="86" width="204" height="62" rx="10" fill="var(--svg-violet-bg)" stroke="var(--svg-violet-stroke)" stroke-width="1.6"/>
+            <text x="630" y="112" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-violet-ink)">Structural Risk (14%)</text>
             <text x="630" y="133" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Institutions &amp; Infra</text>
           </g>
 
           <text x="28" y="180" font-size="11.5" font-weight="600" fill="var(--svg-muted)">${state.lang === 'vi' ? 'SO SÁNH 3 MÔ HÌNH ĐÁNH GIÁ BÊN NGOÀI (BẤM ĐỂ XEM):' : 'COMPARE 3 EXTERNAL RATING MODELS (CLICK):'}</text>
           <g class="svg-node ${active === 'euromoney' ? 'selected' : ''}" data-w4="euromoney">
-            <rect x="28" y="192" width="218" height="64" rx="10" fill="var(--svg-card)" stroke="var(--svg-axis)" stroke-width="1.5"/>
-            <text x="137" y="216" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-ink)">Euromoney</text>
-            <text x="137" y="238" text-anchor="middle" font-size="11" fill="var(--svg-green-ink)">0 (Risky) → 100 (Safe)</text>
+            <rect x="28" y="192" width="218" height="64" rx="10" fill="var(--svg-green-bg)" stroke="var(--svg-green-stroke)" stroke-width="1.5"/>
+            <text x="137" y="216" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-green-ink)">Euromoney</text>
+            <text x="137" y="238" text-anchor="middle" font-size="11" fill="var(--svg-sub)">0 (Risky) → 100 (Safe)</text>
           </g>
           <g class="svg-node ${active === 'euler' ? 'selected' : ''}" data-w4="euler">
-            <rect x="271" y="192" width="218" height="64" rx="10" fill="var(--svg-card)" stroke="var(--svg-axis)" stroke-width="1.5"/>
-            <text x="380" y="216" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-ink)">Euler Hermes</text>
-            <text x="380" y="238" text-anchor="middle" font-size="11" fill="var(--svg-amber-ink)">ST: 1–4 · MT: AA → D</text>
+            <rect x="271" y="192" width="218" height="64" rx="10" fill="var(--svg-coral-bg)" stroke="var(--svg-coral-stroke)" stroke-width="1.5"/>
+            <text x="380" y="216" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-coral-ink)">Euler Hermes</text>
+            <text x="380" y="238" text-anchor="middle" font-size="11" fill="var(--svg-sub)">ST: 1–4 · MT: AA → D</text>
           </g>
           <g class="svg-node ${active === 'oecd' ? 'selected' : ''}" data-w4="oecd">
-            <rect x="514" y="192" width="218" height="64" rx="10" fill="var(--svg-card)" stroke="var(--svg-axis)" stroke-width="1.5"/>
-            <text x="623" y="216" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-ink)">OECD (Basel III)</text>
-            <text x="623" y="238" text-anchor="middle" font-size="11" fill="var(--svg-red-ink)">0 (Low) → 7 (High Risk)</text>
+            <rect x="514" y="192" width="218" height="64" rx="10" fill="var(--svg-violet-bg)" stroke="var(--svg-violet-stroke)" stroke-width="1.5"/>
+            <text x="623" y="216" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-violet-ink)">OECD (Basel III)</text>
+            <text x="623" y="238" text-anchor="middle" font-size="11" fill="var(--svg-sub)">0 (Low) → 7 (High Risk)</text>
           </g>
         </svg>
       </div>
@@ -4569,20 +5173,20 @@ DIAGRAM_RENDERERS.w5 = function(slot) {
             <marker id="arr-w5-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L8,5 L0,9 z" fill="var(--svg-muted)"/></marker>
           </defs>
           <!-- 4 corner actors -->
-          <rect x="26" y="20" width="165" height="58" rx="10" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
-          <text x="108" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-blue-ink)">EXPORTER</text>
+          <rect x="26" y="20" width="165" height="58" rx="10" fill="var(--svg-teal-bg)" stroke="var(--svg-teal-stroke)" stroke-width="2"/>
+          <text x="108" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-teal-ink)">EXPORTER</text>
           <text x="108" y="64" text-anchor="middle" font-size="11" fill="var(--svg-sub)">${state.lang === 'vi' ? '(Bên bán)' : '(Seller)'}</text>
 
-          <rect x="549" y="20" width="165" height="58" rx="10" fill="var(--svg-green-bg)" stroke="var(--svg-green-stroke)" stroke-width="2"/>
-          <text x="631" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-green-ink)">IMPORTER</text>
+          <rect x="549" y="20" width="165" height="58" rx="10" fill="var(--svg-violet-bg)" stroke="var(--svg-violet-stroke)" stroke-width="2"/>
+          <text x="631" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-violet-ink)">IMPORTER</text>
           <text x="631" y="64" text-anchor="middle" font-size="11" fill="var(--svg-sub)">${state.lang === 'vi' ? '(Bên mua)' : '(Buyer)'}</text>
 
           <rect x="26" y="198" width="165" height="62" rx="10" fill="var(--svg-brand-bg)" stroke="var(--svg-brand-stroke)" stroke-width="2"/>
           <text x="108" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-brand-ink)">ADVISING /</text>
           <text x="108" y="242" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-brand-ink)">CONFIRMING BANK</text>
 
-          <rect x="549" y="198" width="165" height="62" rx="10" fill="var(--svg-amber-bg)" stroke="var(--svg-amber-stroke)" stroke-width="2"/>
-          <text x="631" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-amber-ink)">ISSUING BANK</text>
+          <rect x="549" y="198" width="165" height="62" rx="10" fill="var(--svg-coral-bg)" stroke="var(--svg-coral-stroke)" stroke-width="2"/>
+          <text x="631" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-coral-ink)">ISSUING BANK</text>
           <text x="631" y="242" text-anchor="middle" font-size="11" fill="var(--svg-sub)">(Opening Bank)</text>
 
           <!-- Center badge -->
@@ -4924,12 +5528,12 @@ DIAGRAM_RENDERERS.w6 = function(slot) {
             <text x="150" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">CRP (+3.0%)</text>
           </g>
           <g class="svg-node ${active === 'erp' ? 'selected' : ''}" data-w6="erp">
-            <rect x="70" y="88" width="160" height="72" rx="6" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.5"/>
+            <rect x="70" y="88" width="160" height="72" rx="6" fill="var(--svg-violet-solid)" stroke="var(--svg-violet-stroke)" stroke-width="1.5"/>
             <text x="150" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">β(Rm − Rf)</text>
-            <text x="150" y="138" text-anchor="middle" font-size="11" fill="#DBEAFE">1.2 × 6% = 7.2%</text>
+            <text x="150" y="138" text-anchor="middle" font-size="11" fill="#EDE9FE">1.2 × 6% = 7.2%</text>
           </g>
           <g class="svg-node ${active === 'rf' ? 'selected' : ''}" data-w6="rf">
-            <rect x="70" y="164" width="160" height="52" rx="6" fill="#059669" stroke="#047857" stroke-width="1.5"/>
+            <rect x="70" y="164" width="160" height="52" rx="6" fill="var(--svg-teal-solid)" stroke="var(--svg-teal-stroke)" stroke-width="1.5"/>
             <text x="150" y="195" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">Rf (4.0%)</text>
           </g>
 
@@ -4942,16 +5546,16 @@ DIAGRAM_RENDERERS.w6 = function(slot) {
 
           <!-- U-curve -->
           <path d="M 365 110 Q 505 198, 695 68" fill="none" stroke="var(--svg-brand-stroke)" stroke-width="3.5"/>
-          <text x="415" y="102" font-size="10.5" font-weight="600" fill="var(--svg-green-ink)">${state.lang === 'vi' ? 'Lá chắn thuế ↓ WACC' : 'Tax shield ↓ WACC'}</text>
+          <text x="415" y="102" font-size="10.5" font-weight="600" fill="var(--svg-teal-ink)">${state.lang === 'vi' ? 'Lá chắn thuế ↓ WACC' : 'Tax shield ↓ WACC'}</text>
 
           <g class="svg-node ${active === 'opt' ? 'selected' : ''}" data-w6="opt">
-            <circle cx="515" cy="153" r="11" fill="var(--svg-green-stroke)" stroke="var(--svg-ring)" stroke-width="2"/>
-            <line x1="515" y1="164" x2="515" y2="210" stroke="var(--svg-green-stroke)" stroke-dasharray="4,3" stroke-width="1.5"/>
-            <text x="515" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-green-ink)">${state.lang === 'vi' ? 'Tối ưu' : 'Optimal D/V'}</text>
+            <circle cx="515" cy="153" r="11" fill="var(--svg-teal-stroke)" stroke="var(--svg-ring)" stroke-width="2"/>
+            <line x1="515" y1="164" x2="515" y2="210" stroke="var(--svg-teal-stroke)" stroke-dasharray="4,3" stroke-width="1.5"/>
+            <text x="515" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-teal-ink)">${state.lang === 'vi' ? 'Tối ưu' : 'Optimal D/V'}</text>
           </g>
           <g class="svg-node ${active === 'distress' ? 'selected' : ''}" data-w6="distress">
-            <circle cx="660" cy="90" r="11" fill="var(--svg-red-stroke)" stroke="var(--svg-ring)" stroke-width="2"/>
-            <text x="645" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-red-ink)">${state.lang === 'vi' ? 'Kiệt quệ tài chính ↑' : 'Distress ↑'}</text>
+            <circle cx="660" cy="90" r="11" fill="var(--svg-coral-stroke)" stroke="var(--svg-ring)" stroke-width="2"/>
+            <text x="645" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-coral-ink)">${state.lang === 'vi' ? 'Kiệt quệ tài chính ↑' : 'Distress ↑'}</text>
           </g>
         </svg>
       </div>
@@ -5242,55 +5846,55 @@ DIAGRAM_RENDERERS.w7 = function(slot) {
       <div class="svg-stage">
         <svg viewBox="0 0 760 290" role="img" aria-label="Call and Put option payoffs and SPV securitisation flow">
           <defs>
-            <marker id="arr-w7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L8,5 L0,9 z" fill="var(--svg-blue-stroke)"/></marker>
-            <marker id="arr-w7-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L8,5 L0,9 z" fill="var(--svg-green-stroke)"/></marker>
+            <marker id="arr-w7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L8,5 L0,9 z" fill="var(--svg-violet-stroke)"/></marker>
+            <marker id="arr-w7-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L8,5 L0,9 z" fill="var(--svg-teal-stroke)"/></marker>
           </defs>
           <!-- Long Call -->
           <g class="svg-node ${active === 'call' ? 'selected' : ''}" data-w7="call">
-            <rect x="16" y="10" width="352" height="155" rx="10" fill="var(--svg-card)" stroke="var(--svg-line)" stroke-width="1.5"/>
-            <text x="192" y="32" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-ink)">Long Call Option</text>
+            <rect x="16" y="10" width="352" height="155" rx="10" fill="var(--svg-card)" stroke="var(--svg-teal-stroke)" stroke-width="1.5"/>
+            <text x="192" y="32" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-teal-ink)">Long Call Option</text>
             <line x1="48" y1="104" x2="345" y2="104" stroke="var(--svg-axis)" stroke-width="1.5"/>
             <line x1="48" y1="45" x2="48" y2="148" stroke="var(--svg-axis)" stroke-width="1.5"/>
             <!-- Payoff line -->
-            <polyline points="56,132 165,132 205,104" fill="none" stroke="var(--svg-red-stroke)" stroke-width="3"/>
-            <polyline points="205,104 315,48" fill="none" stroke="var(--svg-green-stroke)" stroke-width="3"/>
+            <polyline points="56,132 165,132 205,104" fill="none" stroke="var(--svg-coral-stroke)" stroke-width="3"/>
+            <polyline points="205,104 315,48" fill="none" stroke="var(--svg-teal-stroke)" stroke-width="3"/>
             <circle cx="165" cy="104" r="4" fill="var(--svg-ink)"/>
             <text x="155" y="95" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-ink)">Strike</text>
-            <circle cx="205" cy="104" r="5" fill="var(--svg-green-stroke)"/>
-            <text x="242" y="122" font-size="10.5" font-weight="600" fill="var(--svg-green-ink)">BE = K + P</text>
-            <text x="95" y="146" font-size="10" fill="var(--svg-red-ink)">Max loss = −Premium</text>
+            <circle cx="205" cy="104" r="5" fill="var(--svg-teal-stroke)"/>
+            <text x="242" y="122" font-size="10.5" font-weight="600" fill="var(--svg-teal-ink)">BE = K + P</text>
+            <text x="95" y="146" font-size="10" fill="var(--svg-coral-ink)">Max loss = −Premium</text>
           </g>
           <!-- Long Put -->
           <g class="svg-node ${active === 'put' ? 'selected' : ''}" data-w7="put">
-            <rect x="392" y="10" width="352" height="155" rx="10" fill="var(--svg-card)" stroke="var(--svg-line)" stroke-width="1.5"/>
-            <text x="568" y="32" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-ink)">Long Put Option</text>
+            <rect x="392" y="10" width="352" height="155" rx="10" fill="var(--svg-card)" stroke="var(--svg-violet-stroke)" stroke-width="1.5"/>
+            <text x="568" y="32" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-violet-ink)">Long Put Option</text>
             <line x1="424" y1="104" x2="720" y2="104" stroke="var(--svg-axis)" stroke-width="1.5"/>
             <line x1="424" y1="45" x2="424" y2="148" stroke="var(--svg-axis)" stroke-width="1.5"/>
-            <polyline points="455,48 565,104" fill="none" stroke="var(--svg-green-stroke)" stroke-width="3"/>
-            <polyline points="565,104 605,132 710,132" fill="none" stroke="var(--svg-red-stroke)" stroke-width="3"/>
+            <polyline points="455,48 565,104" fill="none" stroke="var(--svg-violet-stroke)" stroke-width="3"/>
+            <polyline points="565,104 605,132 710,132" fill="none" stroke="var(--svg-coral-stroke)" stroke-width="3"/>
             <circle cx="605" cy="104" r="4" fill="var(--svg-ink)"/>
             <text x="618" y="95" font-size="10.5" font-weight="600" fill="var(--svg-ink)">Strike</text>
-            <circle cx="565" cy="104" r="5" fill="var(--svg-green-stroke)"/>
-            <text x="480" y="122" font-size="10.5" font-weight="600" fill="var(--svg-green-ink)">BE = K − P</text>
-            <text x="618" y="146" font-size="10" fill="var(--svg-red-ink)">Max loss = −Premium</text>
+            <circle cx="565" cy="104" r="5" fill="var(--svg-violet-stroke)"/>
+            <text x="480" y="122" font-size="10.5" font-weight="600" fill="var(--svg-violet-ink)">BE = K − P</text>
+            <text x="618" y="146" font-size="10" fill="var(--svg-coral-ink)">Max loss = −Premium</text>
           </g>
 
           <!-- Bottom: SPV Securitisation Flow -->
           <g class="svg-node ${active === 'spv' ? 'selected' : ''}" data-w7="spv">
             <rect x="16" y="182" width="728" height="98" rx="10" fill="var(--svg-panel)" stroke="var(--svg-line)" stroke-width="1.5"/>
-            <text x="32" y="203" font-size="11.5" font-weight="600" fill="var(--svg-blue-ink)">${state.lang === 'vi' ? 'QUY TRÌNH CHỨNG KHOÁN HÓA (SECURITISATION — SLIDE 35):' : 'SECURITISATION FLOW (SLIDE 35):'}</text>
-            <rect x="34" y="216" width="155" height="48" rx="8" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-stroke)" stroke-width="1.5"/>
-            <text x="111" y="245" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-blue-ink)">Bank &amp; Mortgage Pool</text>
-            <line x1="192" y1="240" x2="292" y2="240" stroke="var(--svg-blue-stroke)" stroke-width="2" marker-end="url(#arr-w7)"/>
-            <text x="242" y="232" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-blue-ink)">Risk Transfer</text>
+            <text x="32" y="203" font-size="11.5" font-weight="600" fill="var(--svg-violet-ink)">${state.lang === 'vi' ? 'QUY TRÌNH CHỨNG KHOÁN HÓA (SECURITISATION — SLIDE 35):' : 'SECURITISATION FLOW (SLIDE 35):'}</text>
+            <rect x="34" y="216" width="155" height="48" rx="8" fill="var(--svg-violet-bg)" stroke="var(--svg-violet-stroke)" stroke-width="1.5"/>
+            <text x="111" y="245" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-violet-ink)">Bank &amp; Mortgage Pool</text>
+            <line x1="192" y1="240" x2="292" y2="240" stroke="var(--svg-violet-stroke)" stroke-width="2" marker-end="url(#arr-w7)"/>
+            <text x="242" y="232" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-violet-ink)">Risk Transfer</text>
             <rect x="298" y="216" width="144" height="48" rx="8" fill="var(--svg-brand-solid)"/>
             <text x="370" y="245" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-brand-on)">SPV / SIV</text>
-            <line x1="446" y1="230" x2="554" y2="230" stroke="var(--svg-blue-stroke)" stroke-width="2" marker-end="url(#arr-w7)"/>
-            <text x="500" y="223" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-blue-ink)">ABS Security →</text>
-            <line x1="554" y1="252" x2="446" y2="252" stroke="var(--svg-green-stroke)" stroke-width="2" marker-end="url(#arr-w7-g)"/>
-            <text x="500" y="268" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-green-ink)">← Cash Proceeds</text>
-            <rect x="560" y="216" width="164" height="48" rx="8" fill="var(--svg-green-bg)" stroke="var(--svg-green-stroke)" stroke-width="1.5"/>
-            <text x="642" y="245" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-green-ink)">ABS Investors</text>
+            <line x1="446" y1="230" x2="554" y2="230" stroke="var(--svg-violet-stroke)" stroke-width="2" marker-end="url(#arr-w7)"/>
+            <text x="500" y="223" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-violet-ink)">ABS Security →</text>
+            <line x1="554" y1="252" x2="446" y2="252" stroke="var(--svg-teal-stroke)" stroke-width="2" marker-end="url(#arr-w7-g)"/>
+            <text x="500" y="268" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-teal-ink)">← Cash Proceeds</text>
+            <rect x="560" y="216" width="164" height="48" rx="8" fill="var(--svg-teal-bg)" stroke="var(--svg-teal-stroke)" stroke-width="1.5"/>
+            <text x="642" y="245" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-teal-ink)">ABS Investors</text>
           </g>
         </svg>
       </div>
@@ -5571,16 +6175,16 @@ DIAGRAM_RENDERERS.w9 = function(slot) {
           <!-- Left: CDO Stack -->
           <text x="160" y="22" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-ink)">CDO Tranching (Loss flows ↑)</text>
           <g class="svg-node ${active === 'sup' ? 'selected' : ''}" data-w9="sup">
-            <rect x="45" y="34" width="230" height="44" rx="8" fill="var(--svg-green-bg)" stroke="var(--svg-green-stroke)" stroke-width="1.6"/>
-            <text x="160" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-green-ink)">Super Senior (Safest)</text>
+            <rect x="45" y="34" width="230" height="44" rx="8" fill="var(--svg-teal-bg)" stroke="var(--svg-teal-stroke)" stroke-width="1.6"/>
+            <text x="160" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-teal-ink)">Super Senior (Safest)</text>
           </g>
           <g class="svg-node ${active === 'sen' ? 'selected' : ''}" data-w9="sen">
-            <rect x="45" y="84" width="230" height="44" rx="8" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-stroke)" stroke-width="1.6"/>
-            <text x="160" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-blue-ink)">Senior Tranche</text>
+            <rect x="45" y="84" width="230" height="44" rx="8" fill="var(--svg-violet-bg)" stroke="var(--svg-violet-stroke)" stroke-width="1.6"/>
+            <text x="160" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-violet-ink)">Senior Tranche</text>
           </g>
           <g class="svg-node ${active === 'mez' ? 'selected' : ''}" data-w9="mez">
-            <rect x="45" y="134" width="230" height="44" rx="8" fill="var(--svg-amber-bg)" stroke="var(--svg-amber-stroke)" stroke-width="1.6"/>
-            <text x="160" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-amber-ink)">Mezzanine Tranche</text>
+            <rect x="45" y="134" width="230" height="44" rx="8" fill="var(--svg-coral-bg)" stroke="var(--svg-coral-stroke)" stroke-width="1.6"/>
+            <text x="160" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-coral-ink)">Mezzanine Tranche</text>
           </g>
           <g class="svg-node ${active === 'eq' ? 'selected' : ''}" data-w9="eq">
             <rect x="45" y="184" width="230" height="48" rx="8" fill="var(--svg-brand-solid)" stroke="var(--svg-brand-stroke)" stroke-width="1.8"/>
@@ -5595,14 +6199,14 @@ DIAGRAM_RENDERERS.w9 = function(slot) {
             <rect x="335" y="66" width="180" height="42" rx="7" fill="var(--svg-brand-bg)" stroke="var(--svg-brand-stroke)"/>
             <text x="425" y="85" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-brand-ink)">Housing Bust (−30%)</text>
             <text x="425" y="100" text-anchor="middle" font-size="10" fill="var(--svg-sub)">NINJA defaults &amp; MBS crash</text>
-            <rect x="545" y="66" width="180" height="42" rx="7" fill="var(--svg-amber-bg)" stroke="var(--svg-amber-stroke)"/>
-            <text x="635" y="85" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-amber-ink)">Shadow Bank Repo Run</text>
+            <rect x="545" y="66" width="180" height="42" rx="7" fill="var(--svg-coral-bg)" stroke="var(--svg-coral-stroke)"/>
+            <text x="635" y="85" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-coral-ink)">Shadow Bank Repo Run</text>
             <text x="635" y="100" text-anchor="middle" font-size="10" fill="var(--svg-sub)">Haircuts ↑ · Fire-sales</text>
             <rect x="335" y="126" width="180" height="42" rx="7" fill="var(--svg-red-bg)" stroke="var(--svg-red-stroke)"/>
             <text x="425" y="145" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-red-ink)">Lehman (Sept 15, 2008)</text>
             <text x="425" y="160" text-anchor="middle" font-size="10" fill="var(--svg-sub)">Bear Stearns · AIG &gt;$150B</text>
-            <rect x="545" y="126" width="180" height="42" rx="7" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-stroke)"/>
-            <text x="635" y="145" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-blue-ink)">Global Recession &amp; Reform</text>
+            <rect x="545" y="126" width="180" height="42" rx="7" fill="var(--svg-violet-bg)" stroke="var(--svg-violet-stroke)"/>
+            <text x="635" y="145" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-violet-ink)">Global Recession &amp; Reform</text>
             <text x="635" y="160" text-anchor="middle" font-size="10" fill="var(--svg-sub)">TARP $700B · QE · Dodd-Frank</text>
             <text x="529" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-muted)">Baa–Treasury: 550 bps · DJIA −50% · Unemp. &gt;10%</text>
           </g>
@@ -5897,14 +6501,14 @@ DIAGRAM_RENDERERS.w10 = function(slot) {
           <!-- Timeline Row -->
           <line x1="80" y1="54" x2="680" y2="54" stroke="var(--svg-line)" stroke-width="3"/>
           <g class="svg-node ${active === 'b1' ? 'selected' : ''}" data-w10="b1">
-            <rect x="18" y="20" width="160" height="68" rx="10" fill="var(--svg-card)" stroke="var(--svg-axis)" stroke-width="1.6"/>
-            <text x="98" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-ink)">1988 · Basel I</text>
-            <text x="98" y="64" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">8% RWA · +1996 Mkt</text>
+            <rect x="18" y="20" width="160" height="68" rx="10" fill="var(--svg-teal-bg)" stroke="var(--svg-teal-stroke)" stroke-width="1.6"/>
+            <text x="98" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-teal-ink)">1988 · Basel I</text>
+            <text x="98" y="64" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">8% RWA · +1996 Mkt</text>
           </g>
           <g class="svg-node ${active === 'b2' ? 'selected' : ''}" data-w10="b2">
-            <rect x="206" y="20" width="160" height="68" rx="10" fill="var(--svg-card)" stroke="var(--svg-axis)" stroke-width="1.6"/>
-            <text x="286" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-ink)">2004 · Basel II</text>
-            <text x="286" y="64" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">3 Pillars · IRB · OpRisk</text>
+            <rect x="206" y="20" width="160" height="68" rx="10" fill="var(--svg-violet-bg)" stroke="var(--svg-violet-stroke)" stroke-width="1.6"/>
+            <text x="286" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-violet-ink)">2004 · Basel II</text>
+            <text x="286" y="64" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">3 Pillars · IRB · OpRisk</text>
           </g>
           <g class="svg-node ${active === 'b3' ? 'selected' : ''}" data-w10="b3">
             <rect x="394" y="20" width="160" height="68" rx="10" fill="var(--svg-brand-bg)" stroke="var(--svg-brand-stroke)" stroke-width="2"/>
@@ -5912,8 +6516,8 @@ DIAGRAM_RENDERERS.w10 = function(slot) {
             <text x="474" y="64" text-anchor="middle" font-size="10.5" fill="var(--svg-brand-ink)">CET1 · Lev ≥3% · LCR</text>
           </g>
           <g class="svg-node ${active === 'b4' ? 'selected' : ''}" data-w10="b4">
-            <rect x="582" y="20" width="160" height="68" rx="10" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-stroke)" stroke-width="1.6"/>
-            <text x="662" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-blue-ink)">2017 · "Basel IV"</text>
+            <rect x="582" y="20" width="160" height="68" rx="10" fill="var(--svg-coral-bg)" stroke="var(--svg-coral-stroke)" stroke-width="1.6"/>
+            <text x="662" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-coral-ink)">2017 · "Basel IV"</text>
             <text x="662" y="64" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">RWA Output Floors</text>
           </g>
 
@@ -5926,29 +6530,29 @@ DIAGRAM_RENDERERS.w10 = function(slot) {
             <text x="124" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">CET1 ≥ 4.5%</text>
             <text x="124" y="180" text-anchor="middle" font-size="10" fill="var(--svg-brand-sub)">Core Equity / RWA</text>
 
-            <rect x="220" y="144" width="110" height="44" rx="7" fill="var(--svg-brand-solid-2)"/>
+            <rect x="220" y="144" width="110" height="44" rx="7" fill="var(--svg-coral-solid)"/>
             <text x="275" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">+AT1 → 6%</text>
-            <text x="275" y="180" text-anchor="middle" font-size="10" fill="var(--svg-brand-sub)">Tier 1 Min</text>
+            <text x="275" y="180" text-anchor="middle" font-size="10" fill="#FFEDD5">Tier 1 Min</text>
 
-            <rect x="336" y="144" width="110" height="44" rx="7" fill="#2563EB"/>
+            <rect x="336" y="144" width="110" height="44" rx="7" fill="var(--svg-violet-solid)"/>
             <text x="391" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">+T2 → 8%</text>
-            <text x="391" y="180" text-anchor="middle" font-size="10" fill="#DBEAFE">Total Min</text>
+            <text x="391" y="180" text-anchor="middle" font-size="10" fill="#EDE9FE">Total Min</text>
 
             <rect x="452" y="144" width="132" height="44" rx="7" fill="#B45309"/>
             <text x="518" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">+CCyB 0–2.5%</text>
             <text x="518" y="180" text-anchor="middle" font-size="10" fill="#FEF3C7">Countercyclical</text>
 
-            <rect x="590" y="144" width="136" height="44" rx="7" fill="#059669"/>
+            <rect x="590" y="144" width="136" height="44" rx="7" fill="var(--svg-teal-solid)"/>
             <text x="658" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">+G-SIB 1–3.5%</text>
-            <text x="658" y="180" text-anchor="middle" font-size="10" fill="#D1FAE5">Systemic Banks</text>
+            <text x="658" y="180" text-anchor="middle" font-size="10" fill="#CCFBF1">Systemic Banks</text>
 
             <!-- Bottom row: Leverage, LCR, NSFR -->
-            <rect x="34" y="200" width="222" height="38" rx="7" fill="var(--svg-card)" stroke="var(--svg-blue-stroke)"/>
-            <text x="145" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--svg-blue-ink)">Leverage: Tier 1 / Exp ≥ 3%</text>
-            <rect x="270" y="200" width="222" height="38" rx="7" fill="var(--svg-card)" stroke="var(--svg-green-stroke)"/>
-            <text x="381" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--svg-green-ink)">LCR: 30-day HQLA ≥ 100%</text>
-            <rect x="506" y="200" width="220" height="38" rx="7" fill="var(--svg-card)" stroke="var(--svg-amber-stroke)"/>
-            <text x="616" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--svg-amber-ink)">NSFR: 1-yr ASF/RSF ≥ 100%</text>
+            <rect x="34" y="200" width="222" height="38" rx="7" fill="var(--svg-violet-bg)" stroke="var(--svg-violet-stroke)"/>
+            <text x="145" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--svg-violet-ink)">Leverage: Tier 1 / Exp ≥ 3%</text>
+            <rect x="270" y="200" width="222" height="38" rx="7" fill="var(--svg-teal-bg)" stroke="var(--svg-teal-stroke)"/>
+            <text x="381" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--svg-teal-ink)">LCR: 30-day HQLA ≥ 100%</text>
+            <rect x="506" y="200" width="220" height="38" rx="7" fill="var(--svg-coral-bg)" stroke="var(--svg-coral-stroke)"/>
+            <text x="616" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--svg-coral-ink)">NSFR: 1-yr ASF/RSF ≥ 100%</text>
           </g>
         </svg>
       </div>
@@ -6249,28 +6853,31 @@ DIAGRAM_RENDERERS.w11 = function(slot) {
             const isAct = active === b.id;
             return `
               <g class="svg-node ${isAct ? 'selected' : ''}" data-w11="${b.id}">
-                <rect x="${x}" y="${185 - hA}" width="30" height="${hA}" rx="4" fill="var(--svg-blue-stroke)"/>
+                <rect x="${x}" y="${185 - hA}" width="30" height="${hA}" rx="4" fill="var(--svg-teal-stroke)"/>
                 <rect x="${x + 34}" y="${185 - hL}" width="30" height="${hL}" rx="4" fill="var(--svg-brand-solid)"/>
-                <text x="${x + 15}" y="${179 - hA}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--svg-blue-ink)">${b.rsa}</text>
+                <text x="${x + 15}" y="${179 - hA}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--svg-teal-ink)">${b.rsa}</text>
                 <text x="${x + 49}" y="${179 - hL}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--svg-brand-ink)">${b.rsl}</text>
                 <text x="${x + 32}" y="203" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-ink)">${b.lbl}</text>
-                <text x="${x + 32}" y="221" text-anchor="middle" font-size="11" font-weight="600" fill="${b.gap >= 0 ? 'var(--svg-green-ink)' : 'var(--svg-red-ink)'}">GAP ${b.gap > 0 ? '+' : ''}${b.gap}</text>
+                <text x="${x + 32}" y="221" text-anchor="middle" font-size="11" font-weight="600" fill="${b.gap >= 0 ? 'var(--svg-green-ink)' : 'var(--svg-coral-ink)'}">GAP ${b.gap > 0 ? '+' : ''}${b.gap}</text>
               </g>
             `;
           }).join('')}
-          <rect x="40" y="230" width="12" height="10" fill="var(--svg-blue-stroke)"/><text x="58" y="239" font-size="10.5" fill="var(--svg-sub)">RSA</text>
+          <rect x="40" y="230" width="12" height="10" fill="var(--svg-teal-stroke)"/><text x="58" y="239" font-size="10.5" fill="var(--svg-sub)">RSA</text>
           <rect x="98" y="230" width="12" height="10" fill="var(--svg-brand-solid)"/><text x="116" y="239" font-size="10.5" fill="var(--svg-sub)">RSL</text>
-          <text x="180" y="239" font-size="10.5" font-weight="600" fill="var(--svg-red-ink)">Cumulative 1-yr GAP = −£15m</text>
+          <text x="180" y="239" font-size="10.5" font-weight="600" fill="var(--svg-coral-ink)">Cumulative 1-yr GAP = −£15m</text>
 
           <!-- Right: Liquidity Ladder -->
           <g class="svg-node ${active === 'lad' ? 'selected' : ''}" data-w11="lad">
             <rect x="462" y="16" width="282" height="222" rx="12" fill="var(--svg-card)" stroke="var(--svg-line)" stroke-width="1.6"/>
-            <text x="603" y="40" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-green-ink)">Liquidity Ladder (Slide 24)</text>
+            <text x="603" y="40" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--svg-teal-ink)">Liquidity Ladder (Slide 24)</text>
             <text x="603" y="58" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">(+) Inflows vs. (−) Outflows</text>
-            ${['3 months (LCR 30d)', '6 months', '1 year (NSFR)', '3 years'].map((h, i) => `
-              <rect x="484" y="${74 + i * 38}" width="${160 + i * 24}" height="28" rx="6" fill="${i % 2 === 0 ? 'var(--svg-green-bg)' : 'var(--svg-blue-bg)'}" stroke="${i % 2 === 0 ? 'var(--svg-green-stroke)' : 'var(--svg-blue-stroke)'}"/>
-              <text x="496" y="${92 + i * 38}" font-size="11" font-weight="600" fill="var(--svg-ink)">${h} → Liquid?</text>
-            `).join('')}
+            ${['3 months (LCR 30d)', '6 months', '1 year (NSFR)', '3 years'].map((h, i) => {
+              const p = ['teal', 'blue', 'violet', 'coral'][i];
+              return `
+              <rect x="484" y="${74 + i * 38}" width="${160 + i * 24}" height="28" rx="6" fill="var(--svg-${p}-bg)" stroke="var(--svg-${p}-stroke)"/>
+              <text x="496" y="${92 + i * 38}" font-size="11" font-weight="600" fill="var(--svg-${p}-ink)">${h} → Liquid?</text>
+            `;
+            }).join('')}
           </g>
         </svg>
       </div>
