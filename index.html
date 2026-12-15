@@ -2006,6 +2006,582 @@ article > header#sec-a .objectives-box {
   z-index: 1;
 }
 
+/* ===== SMART SEARCH TRIGGER & COMMAND PALETTE MODAL ===== */
+.sidebar-search-btn {
+  margin-top: 10px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 500;
+  text-align: left;
+  transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+.sidebar-search-btn:hover,
+.sidebar-search-btn:focus-visible {
+  border-color: var(--hover-border);
+  background: var(--card-bg-hover);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--hover-ring), 0 0 18px -4px var(--hover-glow);
+  outline: none;
+}
+.search-trigger-ico {
+  flex-shrink: 0;
+  color: var(--primary);
+  opacity: 0.9;
+}
+.search-trigger-txt {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-kbd {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 0 var(--border);
+}
+.sidebar-search-btn:hover .search-kbd {
+  color: var(--primary);
+  border-color: var(--brand-border);
+}
+
+.mobile-search-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.mobile-search-btn:hover {
+  border-color: var(--hover-border);
+  color: var(--primary);
+  box-shadow: 0 0 14px -3px var(--hover-glow);
+}
+
+/* Command Palette Backdrop & Dialog */
+.cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(10vh, 76px) 16px 24px;
+  background: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: cmdFadeIn 0.16s ease;
+}
+.cmd-overlay[hidden] {
+  display: none !important;
+}
+[data-theme="dark"] .cmd-overlay {
+  background: rgba(4, 7, 13, 0.72);
+}
+
+@keyframes cmdFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes cmdPopIn {
+  from { opacity: 0; transform: translateY(-10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cmd-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: min(78vh, 660px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 64px -14px rgba(15, 23, 42, 0.24),
+    0 0 0 1px var(--card-border-top),
+    0 0 42px -12px var(--glow-mid);
+  animation: cmdPopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-theme="dark"] .cmd-dialog {
+  background: #0B1019;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 30px 80px -12px rgba(0, 0, 0, 0.72),
+    0 0 0 1px var(--card-border-top),
+    0 0 56px -14px var(--glow-strong);
+}
+/* Subtle Cyber FZ rose ceiling accent inside dialog */
+.cmd-dialog::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--primary) 50%, transparent 100%);
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+[data-theme="dark"] .cmd-input-row {
+  background: rgba(255, 255, 255, 0.02);
+}
+.cmd-input-row:focus-within {
+  border-bottom-color: var(--primary);
+  box-shadow: inset 0 -1px 0 var(--primary), 0 4px 20px -10px var(--glow-mid);
+}
+.cmd-input-ico {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.cmd-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  outline: none;
+}
+.cmd-input::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+}
+.cmd-clear-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 0.74rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: color 0.15s, border-color 0.15s;
+}
+.cmd-clear-btn:hover {
+  color: var(--primary);
+  border-color: var(--brand-border);
+}
+.cmd-esc-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: border-color 0.15s, color 0.15s;
+}
+.cmd-esc-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Filter Tabs */
+.cmd-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--surface-alt);
+}
+.cmd-tabs::-webkit-scrollbar { display: none; }
+[data-theme="dark"] .cmd-tabs {
+  background: rgba(255, 255, 255, 0.015);
+}
+.cmd-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.18s, background 0.18s, color 0.18s, box-shadow 0.18s;
+}
+[data-theme="dark"] .cmd-tab {
+  background: rgba(255, 255, 255, 0.03);
+}
+.cmd-tab:hover:not(.active) {
+  border-color: var(--brand-border);
+  color: var(--ink);
+}
+.cmd-tab.active {
+  background: var(--brand-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 14px -4px var(--glow-mid);
+}
+.cmd-tab-count {
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+.cmd-tab.active .cmd-tab-count {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+/* Scrollable Body */
+.cmd-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 12px 16px;
+  scrollbar-width: thin;
+}
+
+.cmd-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.cmd-section-action {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.cmd-section-action:hover {
+  background: var(--brand-soft);
+}
+
+/* Recent & Quick Chips */
+.cmd-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 0 6px 14px;
+}
+.cmd-quick-chip,
+.cmd-recent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color 0.18s, color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+[data-theme="dark"] .cmd-quick-chip,
+[data-theme="dark"] .cmd-recent-chip {
+  background: rgba(255, 255, 255, 0.035);
+}
+.cmd-quick-chip:hover,
+.cmd-recent-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--brand-soft);
+  box-shadow: 0 0 14px -4px var(--glow-soft);
+}
+.cmd-chip-del {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-left: 2px;
+}
+.cmd-chip-del:hover {
+  background: var(--brand-border);
+  color: var(--ink);
+}
+
+/* Result Items */
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 12px;
+  margin-bottom: 5px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.cmd-item:hover {
+  background: var(--surface-alt);
+  border-color: var(--border);
+}
+[data-theme="dark"] .cmd-item:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+.cmd-item.active {
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+  border-left-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--hover-ring), 0 6px 20px -10px var(--glow-mid);
+}
+
+.cmd-week-badge {
+  min-width: 40px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 7px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--brand);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.cmd-item.active .cmd-week-badge {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.cmd-item-main {
+  flex: 1;
+  min-width: 0;
+}
+.cmd-item-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.cmd-item-title {
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.cmd-type-pill {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.cmd-type-pill.t-lesson { color: var(--brand); background: var(--brand-soft); border-color: var(--brand-border); }
+.cmd-type-pill.t-term { color: var(--teal); background: var(--teal-soft); border-color: var(--teal-border); }
+.cmd-type-pill.t-quiz { color: var(--violet); background: var(--violet-soft); border-color: var(--violet-border); }
+
+.cmd-track-meta {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.cmd-snippet {
+  margin-top: 4px;
+  font-size: 0.83rem;
+  color: var(--ink-2);
+  line-height: 1.48;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cmd-item-enter {
+  flex-shrink: 0;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--primary);
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+.cmd-item.active .cmd-item-enter {
+  opacity: 1;
+}
+
+/* Exact Keyword Highlight */
+.cmd-hl {
+  background: rgba(var(--primary-rgb), 0.18);
+  color: var(--primary);
+  font-weight: 700;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+[data-theme="dark"] .cmd-hl {
+  background: rgba(var(--primary-rgb), 0.28);
+  color: #FF9EAA;
+}
+
+/* Special W8 Notice & Empty State */
+.cmd-w8-notice {
+  margin: 6px 4px 12px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  border-left: 3.5px solid var(--primary);
+}
+.cmd-w8-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.cmd-w8-desc {
+  font-size: 0.86rem;
+  color: var(--ink-2);
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+.cmd-w8-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cmd-empty {
+  text-align: center;
+  padding: 28px 18px;
+  color: var(--muted);
+}
+.cmd-empty-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.cmd-empty-sub {
+  font-size: 0.84rem;
+  margin: 0 0 14px;
+}
+
+/* Footer Keyboard Legend */
+.cmd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+[data-theme="dark"] .cmd-footer {
+  background: rgba(255, 255, 255, 0.02);
+}
+.cmd-footer-keys {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cmd-footer kbd {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  margin-right: 3px;
+}
+
+/* Target Highlight Pulse after deep-link jump */
+@keyframes searchTargetPulse {
+  0% { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0.65), 0 0 28px rgba(var(--primary-rgb), 0.45); }
+  70% { box-shadow: 0 0 0 6px rgba(var(--primary-rgb), 0.14), 0 0 32px rgba(var(--primary-rgb), 0.25); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0); }
+}
+.search-target-pulse {
+  animation: searchTargetPulse 1.8s ease-out;
+  border-color: var(--primary) !important;
+}
+
+/* Mobile Full-Screen Sheet for Command Palette */
+@media (max-width: 680px) {
+  .cmd-overlay {
+    padding: 0;
+    align-items: stretch;
+  }
+  .cmd-dialog {
+    max-width: 100%;
+    max-height: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+  .cmd-footer {
+    display: none;
+  }
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 960px) {
   .sidebar { transform: translateX(-100%); }
@@ -2055,6 +2631,15 @@ article > header#sec-a .objectives-box {
             <span id="theme-text" data-i18n="darkMode">Tối</span>
           </button>
         </div>
+
+        <button type="button" class="sidebar-search-btn" id="btn-open-search" aria-haspopup="dialog" aria-controls="cmd-palette-dialog">
+          <svg class="search-trigger-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-trigger-txt" data-i18n="searchTrigger">Tìm bài học, thuật ngữ...</span>
+          <kbd class="search-kbd" id="search-kbd">Ctrl K</kbd>
+        </button>
       </div>
 
       <nav id="sidebar-nav" class="sidebar-nav" aria-label="Lessons and Practice"></nav>
@@ -2074,6 +2659,12 @@ article > header#sec-a .objectives-box {
       <header class="mobile-bar">
         <button type="button" class="menu-burger" id="btn-menu-open" aria-label="Open menu" aria-expanded="false">☰</button>
         <div class="mobile-title" id="mobile-page-title">IFI Learning Hub</div>
+        <button type="button" class="mobile-search-btn" id="btn-mobile-search" aria-label="Search" aria-haspopup="dialog" aria-controls="cmd-palette-dialog">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
         <div class="lang-toggle" role="group" aria-label="Mobile language switch">
           <button type="button" class="lang-btn active" data-lang="vi">VI</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -2089,6 +2680,42 @@ article > header#sec-a .objectives-box {
           <ul id="footer-refs" class="ref-list"></ul>
         </div>
       </footer>
+    </div>
+  </div>
+
+  <!-- Smart Search Command Palette Modal -->
+  <div id="cmd-palette-overlay" class="cmd-overlay" hidden aria-hidden="true">
+    <div id="cmd-palette-dialog" class="cmd-dialog" role="dialog" aria-modal="true" aria-labelledby="cmd-dialog-title">
+      <h2 id="cmd-dialog-title" class="sr-only" data-i18n="searchDialogTitle">Tìm kiếm thông minh khóa học IFI</h2>
+
+      <div class="cmd-input-row">
+        <svg class="cmd-input-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="cmd-search-input"
+          class="cmd-input"
+          type="text"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="cmd-palette-body"
+          aria-autocomplete="list"
+          placeholder="Tìm bài học (W1–W11), thuật ngữ, công thức, câu hỏi..."
+        />
+        <button type="button" id="cmd-clear-input" class="cmd-clear-btn" hidden aria-label="Clear search">✕</button>
+        <button type="button" id="cmd-close-btn" class="cmd-esc-btn" aria-label="Close search">Esc</button>
+      </div>
+
+      <div id="cmd-filter-tabs" class="cmd-tabs" role="tablist" aria-label="Search categories"></div>
+
+      <div id="cmd-palette-body" class="cmd-body" role="listbox" aria-live="polite"></div>
+
+      <div id="cmd-palette-footer" class="cmd-footer"></div>
     </div>
   </div>
 
@@ -2216,7 +2843,36 @@ const i18n = {
     mqRetake: 'Làm lại bài thi (xáo trộn mới)',
     mqYourAns: 'Bạn chọn:',
     mqCorrectAns: 'Đáp án đúng:',
-    mqUnanswered: 'Chưa chọn'
+    mqUnanswered: 'Chưa chọn',
+    // Smart Search Command Palette
+    searchTrigger: 'Tìm bài học, thuật ngữ...',
+    searchDialogTitle: 'Tìm kiếm thông minh khóa học IFI',
+    searchModalPlaceholder: 'Tìm bài học (W1–W11), khái niệm, công thức, câu hỏi... (gõ không dấu hoặc tiếng Anh)',
+    searchTabAll: 'Tất cả',
+    searchTabLessons: 'Bài học (Lessons)',
+    searchTabTerms: 'Thuật ngữ & Công thức',
+    searchTabQuiz: 'Ôn tập (Quiz)',
+    searchRecentTitle: 'Tìm kiếm gần đây',
+    searchClearRecent: 'Xóa tất cả',
+    searchQuickTitle: 'Gợi ý học nhanh',
+    searchJumpTitle: 'Lối tắt nhanh',
+    searchTypeLesson: 'Bài học',
+    searchTypeConcept: 'Khái niệm cốt lõi',
+    searchTypeFormula: 'Công thức',
+    searchTypeGlossary: 'Thuật ngữ',
+    searchTypeQuickCheck: 'Quick Check',
+    searchTypeMastery: 'Mastery Quiz',
+    searchResultsCount: '{n} kết quả phù hợp',
+    searchNoResultsTitle: 'Không tìm thấy kết quả cho "{q}"',
+    searchNoResultsSub: 'Hãy thử từ khóa ngắn hơn, mã tuần (W1–W7, W9–W11), tiếng Việt không dấu hoặc thuật ngữ viết tắt (WACC, CRP, ALM, FX...).',
+    searchW8Title: 'Không có bài Tuần 8 (W8) trong bộ học liệu',
+    searchW8Desc: 'Bộ tài liệu khóa học hiện tại chỉ gồm Tuần 1–7 (W1–W7) và Tuần 9–11 (W9–W11), không có bài giảng Tuần 8 (W8). Bạn có thể chuyển nhanh sang hai bài liền kề bên dưới:',
+    searchW8GoW7: 'Mở W7: Phái sinh & Quản trị Rủi ro →',
+    searchW8GoW9: 'Mở W9: Khủng hoảng Tài chính 2008–2009 →',
+    searchFootNav: 'di chuyển',
+    searchFootOpen: 'mở',
+    searchFootClose: 'đóng',
+    searchFootSlash: 'mở nhanh'
   },
   en: {
     skipToContent: 'Skip to main content',
@@ -2334,7 +2990,36 @@ const i18n = {
     mqRetake: 'Retake Quiz (fresh shuffle)',
     mqYourAns: 'Your answer:',
     mqCorrectAns: 'Correct answer:',
-    mqUnanswered: 'Unanswered'
+    mqUnanswered: 'Unanswered',
+    // Smart Search Command Palette
+    searchTrigger: 'Search lessons, terms...',
+    searchDialogTitle: 'IFI Smart Course Search',
+    searchModalPlaceholder: 'Search lessons (W1–W11), concepts, formulas, or quizzes (EN / VI)...',
+    searchTabAll: 'All',
+    searchTabLessons: 'Lessons',
+    searchTabTerms: 'Terms & Formulas',
+    searchTabQuiz: 'Quiz',
+    searchRecentTitle: 'Recent searches',
+    searchClearRecent: 'Clear all',
+    searchQuickTitle: 'Quick study topics',
+    searchJumpTitle: 'Quick jumps',
+    searchTypeLesson: 'Lesson',
+    searchTypeConcept: 'Core Concept',
+    searchTypeFormula: 'Formula',
+    searchTypeGlossary: 'Glossary',
+    searchTypeQuickCheck: 'Quick Check',
+    searchTypeMastery: 'Mastery Quiz',
+    searchResultsCount: '{n} matching results',
+    searchNoResultsTitle: 'No results found for "{q}"',
+    searchNoResultsSub: 'Try a shorter term, week code (W1–W7, W9–W11), Vietnamese without accents, or an acronym (WACC, CRP, ALM, FX).',
+    searchW8Title: 'Week 8 (W8) is not part of the course materials',
+    searchW8Desc: 'This study hub covers Weeks 1–7 (W1–W7) and Weeks 9–11 (W9–W11) based strictly on the provided lecture decks — no Week 8 (W8) lesson exists. Jump directly to the neighboring lessons below:',
+    searchW8GoW7: 'Open W7: Derivatives & Risk Management →',
+    searchW8GoW9: 'Open W9: Global Financial Crisis 2008–2009 →',
+    searchFootNav: 'navigate',
+    searchFootOpen: 'open',
+    searchFootClose: 'close',
+    searchFootSlash: 'quick open'
   }
 };
 
@@ -2563,6 +3248,7 @@ function applyStaticI18n() {
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
   renderReferences();
+  if (window.IFI_SEARCH) window.IFI_SEARCH.syncLang();
 }
 
 function renderReferences() {
@@ -3648,6 +4334,7 @@ function initApp() {
   state.route = parseHash();
   renderSidebar();
   renderMain();
+  if (window.IFI_SEARCH) window.IFI_SEARCH.init();
 }
 
 
@@ -7630,6 +8317,1338 @@ REFERENCES = [
 
 // Bootstrap on DOMContentLoaded
 document.addEventListener('DOMContentLoaded', initApp);
+
+
+// ============================================================
+// IFI INTERACTIVE STUDY HUB — SMART SEARCH COMMAND PALETTE
+// Features:
+//  - Bilingual VI/EN cross-language search + diacritic-free Vietnamese
+//  - Accent-preserving exact match highlighting (<mark class="cmd-hl">)
+//  - Week code (W1–W11) & financial acronym priority scoring
+//  - Dedicated Week 8 (W8) missing-material callout with W7/W9 shortcuts
+//  - Bounded Damerau-Levenshtein typo tolerance (1–2 characters)
+//  - 200ms input debounce, localStorage recent history, full keyboard nav
+// ============================================================
+
+(function () {
+  'use strict';
+
+  const HISTORY_KEY = 'ifi_search_history';
+  const MAX_HISTORY = 6;
+  const MAX_RESULTS = 28;
+  const DEBOUNCE_MS = 200;
+
+  // Quick-study suggestion chips displayed when search input is empty
+  const QUICK_TOPICS = [
+    { label: 'WACC', query: 'WACC' },
+    { label: 'Exchange Rates', query: 'Exchange Rates' },
+    { label: 'Basel Accords', query: 'Basel Accords' },
+    { label: 'Derivatives', query: 'Derivatives' },
+    { label: '2008 Crisis', query: '2008' },
+    { label: 'Country Risk', query: 'Country Risk' },
+    { label: 'ALM & GAP', query: 'ALM' },
+    { label: 'L/C Trade', query: 'L/C' }
+  ];
+
+  // Domain acronyms, bilingual aliases, and shorthand keywords per week
+  const WEEK_ALIASES = {
+    w1: 'w1 week 1 tuan 1 bai 1 intermediary trung gian tai chinh financial system asset transformation size maturity economies of scale scope adverse selection moral hazard shadow banking fintech sbv div lolr car lcr',
+    w2: 'w2 week 2 tuan 2 bai 2 fx forex foreign exchange ty gia hoi doai direct indirect quote spot forward regime fixed managed float free float net exposure imf bis ppp big mac sbv 5%',
+    w3: 'w3 week 3 tuan 3 bai 3 monetary system tien te quoc te mb monetary base co so tien te omo open market operations nghiep vu thi truong mo unsterilized sterilized intervention can thiep ty gia appreciation depreciation revaluation devaluation bop balance of payments can can thanh toan gold standard bretton woods',
+    w4: 'w4 week 4 tuan 4 bai 4 country risk rui ro quoc gia systematic unsystematic sovereign risk vo no chinh phu repudiation restructuring tai co cau no political risk chinh tri macro micro euromoney euler hermes oecd cram z score tdsr greece hy lap 2012',
+    w5: 'w5 week 5 tuan 5 bai 5 financing foreign trade tai tro thuong mai quoc te payment gap advance payment open account lc l/c letter of credit thu tin dung documentary collection nho thu chung tu dp d/p da d/a factoring forfaiting credit insurance compliance kyc aml myanmar',
+    w6: 'w6 week 6 tuan 6 bai 6 cost of capital chi phi von wacc crp country risk premium phan bu rui ro quoc gia capm beta tax shield la chan thue npv irr trade off theory cds spread sovereign spread blocked funds withholding tax',
+    w7: 'w7 week 7 tuan 7 bai 7 derivatives phai sinh risk management exchange otc hedger speculator arbitrageur forward futures basis risk contango backwardation options call put strike premium swaps irs currency swap cds securitisation chung khoan hoa spv siv abs cmo barings isda',
+    w9: 'w9 week 9 tuan 9 bai 9 2008 gfc global financial crisis khung hoang tai chinh 2008 subprime mbs cdo tranching shadow banking repo haircut fire sale margin call ninja loans liar loans rating agency aaa lehman aig bear stearns fannie freddie tarp arra qe taf microprudential macroprudential dodd frank volcker rule too big to fail sifi',
+    w10: 'w10 week 10 tuan 10 bai 10 bank regulation giam sat ngan hang basel accords hiep uoc basel basel i basel ii basel iii basel iv capital cushion insolvency rwa risk weighted assets regulatory arbitrage three pillars irb pd lgd operational risk bia tsa ama cet1 tier 1 leverage ratio ccyb lcr nsfr gsib g-sib output floor',
+    w11: 'w11 week 11 tuan 11 bai 11 alm asset liability management quan tri tai san no liquidity thanh khoan core deposits non core deposits repricing gap rsa rsl nii duration dgap immunisation stored liquidity purchased liquidity financing gap liquidity ladder lcr nsfr ewi stress testing'
+  };
+
+  // Internal palette state
+  const ui = {
+    initialized: false,
+    isOpen: false,
+    query: '',
+    category: 'all', // 'all' | 'lessons' | 'terms' | 'quiz'
+    activeIndex: 0,
+    results: [],
+    counts: { all: 0, lessons: 0, terms: 0, quiz: 0 },
+    isWeek8: false,
+    index: [],
+    debounceTimer: null,
+    lastOpener: null
+  };
+
+  // ============================================================
+  // 1. CHUẨN HÓA TIẾNG VIỆT KHÔNG DẤU & CHÉO NGÔN NGỮ
+  //    (Vietnamese Diacritic-Free & Cross-Language Normalizer)
+  // ============================================================
+  /**
+   * Chuẩn hóa chuỗi để hỗ trợ tìm kiếm song ngữ Anh–Việt và tiếng Việt không dấu:
+   *  1) Chuyển toàn bộ về chữ thường.
+   *  2) Quy đổi riêng chữ 'đ'/'Đ' -> 'd' (vì chuẩn Unicode NFD không tách được 'đ').
+   *  3) Tách dấu tổ hợp (NFD) rồi loại bỏ dải ký tự dấu \u0300–\u036f
+   *     (loại sạch dấu sắc, huyền, hỏi, ngã, nặng và mũ ă, â, ê, ô, ơ, ư).
+   *  4) Chuẩn hóa dấu gạch nối, dấu gạch chéo, dấu câu thành khoảng trắng gọn.
+   * Ví dụ: "Phân tích Rủi ro Quốc gia (W4)" -> "phan tich rui ro quoc gia w4"
+   */
+  function normalizeViText(str) {
+    if (!str) return '';
+    return String(str)
+      .toLowerCase()
+      .replace(/đ/g, 'd')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[’'`"]/g, '')
+      .replace(/[–—\-_/·•,.;:!?()[\]{}<>|+*=]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /**
+   * Tách văn bản hiển thị sạch từ dữ liệu thô (gỡ cú pháp tooltip [[Term|Tip]],
+   * gỡ dấu in đậm **...** và ký tự xuống dòng/gạch đầu dòng).
+   */
+  function cleanDisplayText(raw) {
+    if (!raw) return '';
+    return String(raw)
+      .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '$1')
+      .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+      .replace(/(?:^|\n)\s*-\s+/g, ' · ')
+      .replace(/\s*\n+\s*/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /**
+   * Thu thập thêm phần giải thích trong tooltip [[Term|Tip]] để tăng độ phủ tìm kiếm.
+   */
+  function extractTooltipText(raw) {
+    if (!raw) return '';
+    const out = [];
+    String(raw).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, term, tip) => {
+      out.push(term, tip);
+      return '';
+    });
+    return out.join(' ');
+  }
+
+  // ============================================================
+  // 2. THUẬT TOÁN CHỊU LỖI CHÍNH TẢ NHẸ (1–2 KÝ TỰ)
+  //    Bounded Damerau-Levenshtein Distance (hỗ trợ cả đảo chữ cái)
+  // ============================================================
+  /**
+   * Tính khoảng cách chỉnh sửa Damerau-Levenshtein có giới hạn maxDist (1 hoặc 2):
+   * - Xử lý sai 1–2 ký tự: thiếu chữ ("derivtives"), thừa chữ, gõ nhầm ("contry", "quoc gja"),
+   *   và gõ ngược 2 ký tự liền kề ("basle" -> "basel", "exchagne" -> "exchange").
+   * - Ngắt sớm ngay khi vượt ngưỡng maxDist để đảm bảo tốc độ mượt trên client.
+   */
+  function damerauLevenshtein(a, b, maxDist) {
+    const la = a.length;
+    const lb = b.length;
+    if (Math.abs(la - lb) > maxDist) return maxDist + 1;
+    if (a === b) return 0;
+
+    // Dùng mảng 2 chiều nhỏ gọn cho từng cặp token ngắn
+    const dp = new Array(la + 1);
+    for (let i = 0; i <= la; i++) {
+      dp[i] = new Array(lb + 1);
+      dp[i][0] = i;
+    }
+    for (let j = 0; j <= lb; j++) {
+      dp[0][j] = j;
+    }
+
+    for (let i = 1; i <= la; i++) {
+      let rowMin = maxDist + 1;
+      for (let j = 1; j <= lb; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        let val = Math.min(
+          dp[i - 1][j] + 1,      // xóa ký tự
+          dp[i][j - 1] + 1,      // chèn ký tự
+          dp[i - 1][j - 1] + cost // thay thế ký tự
+        );
+        // Hoán đổi 2 ký tự liền kề (transposition) chỉ tính 1 lỗi
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          val = Math.min(val, dp[i - 2][j - 2] + 1);
+        }
+        dp[i][j] = val;
+        if (val < rowMin) rowMin = val;
+      }
+      if (rowMin > maxDist) return maxDist + 1;
+    }
+    return dp[la][lb];
+  }
+
+  function tokenizeNorm(normStr) {
+    if (!normStr) return [];
+    const seen = new Set();
+    const out = [];
+    const parts = normStr.split(' ');
+    for (let i = 0; i < parts.length; i++) {
+      const w = parts[i];
+      if (w && !seen.has(w)) {
+        seen.add(w);
+        out.push(w);
+      }
+    }
+    return out;
+  }
+
+  // ============================================================
+  // 3. XÂY DỰNG CHỈ MỤC TÌM KIẾM SONG NGỮ (BILINGUAL INDEX)
+  // ============================================================
+  function getTrackObj(trackId) {
+    return TRACKS.find(tr => tr.id === trackId) || null;
+  }
+
+  function buildSearchIndex() {
+    const items = [];
+
+    // 3.1 Lessons & Core Concepts & Lesson Quick Checks (W1–W7, W9–W11)
+    LESSON_ORDER.forEach(lessonId => {
+      const les = LESSONS[lessonId];
+      if (!les) return;
+      const tr = getTrackObj(les.track);
+      const trackLabel = tr ? tr.short : { vi: '', en: '' };
+      const trackCode = tr ? tr.code : '';
+      const aliasStr = WEEK_ALIASES[lessonId] || les.code;
+
+      // Lesson Overview entry
+      const objVi = (les.objectives || []).map(o => cleanDisplayText(o.vi)).join(' ');
+      const objEn = (les.objectives || []).map(o => cleanDisplayText(o.en)).join(' ');
+      const sumVi = (les.summary || []).map(s => cleanDisplayText(s.vi)).join(' ');
+      const sumEn = (les.summary || []).map(s => cleanDisplayText(s.en)).join(' ');
+      const hookVi = cleanDisplayText(les.hook && les.hook.vi);
+      const hookEn = cleanDisplayText(les.hook && les.hook.en);
+
+      items.push(makeIndexItem({
+        id: `lesson:${lessonId}`,
+        category: 'lessons',
+        type: 'lesson',
+        weekCode: les.code,
+        lessonId: lessonId,
+        trackCode: trackCode,
+        trackShort: trackLabel,
+        title: {
+          vi: `${les.code}: ${les.title.vi}`,
+          en: `${les.code}: ${les.title.en}`
+        },
+        body: {
+          vi: `${objVi} ${sumVi} ${hookVi}`,
+          en: `${objEn} ${sumEn} ${hookEn}`
+        },
+        aliases: `${aliasStr} ${les.sourceRef || ''}`,
+        route: lessonId
+      }));
+
+      // Core Concepts inside lesson
+      (les.concepts || []).forEach((c, cIdx) => {
+        const defViClean = cleanDisplayText(c.def && c.def.vi);
+        const defEnClean = cleanDisplayText(c.def && c.def.en);
+        const tipExtra = `${extractTooltipText(c.def && c.def.vi)} ${extractTooltipText(c.def && c.def.en)}`;
+
+        items.push(makeIndexItem({
+          id: `concept:${lessonId}:${cIdx}`,
+          category: 'lessons',
+          type: 'concept',
+          weekCode: les.code,
+          lessonId: lessonId,
+          trackCode: trackCode,
+          trackShort: trackLabel,
+          title: {
+            vi: c.name.vi,
+            en: c.name.en
+          },
+          body: {
+            vi: defViClean,
+            en: defEnClean
+          },
+          aliases: `${les.code} week ${les.code.slice(1)} tuan ${les.code.slice(1)} ${tipExtra}`,
+          route: lessonId,
+          conceptIdx: cIdx
+        }));
+      });
+
+      // Lesson Quick Check Questions
+      (les.quickCheck || []).forEach((q, qIdx) => {
+        items.push(makeIndexItem({
+          id: `qc:${lessonId}:${qIdx}`,
+          category: 'quiz',
+          type: 'quickcheck',
+          weekCode: les.code,
+          lessonId: lessonId,
+          trackCode: trackCode,
+          trackShort: trackLabel,
+          title: {
+            vi: q.q.vi,
+            en: q.q.en
+          },
+          body: {
+            vi: `${q.explanation.vi} ${q.reviewRef ? q.reviewRef.vi : ''}`,
+            en: `${q.explanation.en} ${q.reviewRef ? q.reviewRef.en : ''}`
+          },
+          aliases: `${les.code} quick check quiz trac nghiem ${les.title.vi} ${les.title.en}`,
+          route: lessonId,
+          qcIdx: qIdx
+        }));
+      });
+    });
+
+    // 3.2 Formulas (20 items)
+    (FORMULAS || []).forEach((f, fIdx) => {
+      const les = LESSONS[f.lesson];
+      const tr = getTrackObj(f.track);
+      const wCode = les ? les.code : (f.lesson || '').toUpperCase();
+      items.push(makeIndexItem({
+        id: `formula:${fIdx}`,
+        category: 'terms',
+        type: 'formula',
+        weekCode: wCode,
+        lessonId: f.lesson,
+        trackCode: tr ? tr.code : '',
+        trackShort: tr ? tr.short : { vi: '', en: '' },
+        title: {
+          vi: f.name.vi,
+          en: f.name.en
+        },
+        body: {
+          vi: `${f.eq} · ${f.symbols.vi}`,
+          en: `${f.eq} · ${f.symbols.en}`
+        },
+        aliases: `${wCode} formula cong thuc ${f.eq} ${f.example || ''}`,
+        route: 'formulas',
+        fgSeed: f.name.en.split('(')[0].trim().slice(0, 28)
+      }));
+    });
+
+    // 3.3 Glossary (45 items)
+    (GLOSSARY || []).forEach((g, gIdx) => {
+      const les = LESSONS[g.lesson];
+      const tr = getTrackObj(g.track);
+      const wCode = les ? les.code : (g.lesson || '').toUpperCase();
+      items.push(makeIndexItem({
+        id: `glossary:${gIdx}`,
+        category: 'terms',
+        type: 'glossary',
+        weekCode: wCode,
+        lessonId: g.lesson,
+        trackCode: tr ? tr.code : '',
+        trackShort: tr ? tr.short : { vi: '', en: '' },
+        title: {
+          vi: g.term,
+          en: g.term
+        },
+        body: {
+          vi: g.def.vi,
+          en: g.def.en
+        },
+        aliases: `${wCode} glossary thuat ngu term ${g.term}`,
+        route: 'formulas',
+        fgSeed: g.term.split('(')[0].trim().slice(0, 28)
+      }));
+    });
+
+    // 3.4 Mastery Quiz (30 items)
+    (MASTERY_QUESTIONS || []).forEach((mq, mIdx) => {
+      const les = LESSONS[mq.lesson];
+      const tr = getTrackObj(mq.track);
+      const wCode = les ? les.code : (mq.lesson || '').toUpperCase();
+      items.push(makeIndexItem({
+        id: `mq:${mIdx}`,
+        category: 'quiz',
+        type: 'mastery',
+        weekCode: wCode,
+        lessonId: mq.lesson,
+        trackCode: tr ? tr.code : '',
+        trackShort: tr ? tr.short : { vi: '', en: '' },
+        title: {
+          vi: mq.q.vi,
+          en: mq.q.en
+        },
+        body: {
+          vi: mq.explanation.vi,
+          en: mq.explanation.en
+        },
+        aliases: `${wCode} mastery quiz kiem tra on tap ${les ? les.title.en : ''}`,
+        route: 'quiz',
+        mqIdx: mIdx
+      }));
+    });
+
+    return items;
+  }
+
+  function makeIndexItem(spec) {
+    const normTitleVi = normalizeViText(spec.title.vi);
+    const normTitleEn = normalizeViText(spec.title.en);
+    const normBodyVi = normalizeViText(spec.body.vi);
+    const normBodyEn = normalizeViText(spec.body.en);
+    const normAliases = normalizeViText(spec.aliases || '');
+
+    // Kết hợp không gian chuẩn hóa song ngữ để gõ VI hoặc EN đều tìm ra cùng mục
+    const combinedTitle = `${normTitleVi} ${normTitleEn}`.trim();
+    const combinedBody = `${normBodyVi} ${normBodyEn}`.trim();
+
+    return Object.assign({}, spec, {
+      _normTitleVi: normTitleVi,
+      _normTitleEn: normTitleEn,
+      _normTitle: combinedTitle,
+      _normBody: combinedBody,
+      _normAliases: normAliases,
+      _titleTokens: tokenizeNorm(combinedTitle),
+      _aliasTokens: tokenizeNorm(normAliases),
+      _bodyTokens: tokenizeNorm(combinedBody)
+    });
+  }
+
+  // ============================================================
+  // 4. CƠ CHẾ CHẤM ĐIỂM ĐỘ LIÊN QUAN (RELEVANCE SCORING ENGINE)
+  // ============================================================
+  /**
+   * Phân tích truy vấn đầu vào:
+   * - Nhận diện ngoại lệ W8 / Week 8 / Tuần 8 (khóa học không có bài W8).
+   * - Nhận diện mã tuần cụ thể (W1..W7, W9..W11, "week 6", "tuan 4"...).
+   * - Chuẩn hóa danh sách từ khóa để đối chiếu chéo ngôn ngữ.
+   */
+  function parseQuery(rawQuery) {
+    const trimmed = String(rawQuery || '').trim();
+    const norm = normalizeViText(trimmed);
+    const tokens = norm ? norm.split(' ').filter(Boolean) : [];
+
+    // Kiểm tra người dùng có đang tìm bài Tuần 8 (W8) không
+    const isWeek8 = /(?:^|\s)(?:w\s*0?8|week\s*0?8|tuan\s*0?8|bai\s*0?8)(?:\s|$)/i.test(norm) ||
+      /^\s*(?:w8|week\s*8|tuan\s*8|bai\s*8)\s*$/i.test(norm);
+
+    // Nhận diện mã tuần hợp lệ trong khóa học (1–7, 9–11)
+    let weekTarget = null;
+    const wkMatch = norm.match(/(?:^|\s)(?:w|week|tuan|bai)\s*0?(\d{1,2})(?:\s|$)/);
+    if (wkMatch) {
+      const num = Number(wkMatch[1]);
+      if ((num >= 1 && num <= 7) || (num >= 9 && num <= 11)) {
+        weekTarget = 'w' + num;
+      }
+    }
+
+    return { raw: trimmed, norm, tokens, isWeek8, weekTarget };
+  }
+
+  /**
+   * Chấm điểm một mục chỉ mục theo nhiều tầng ưu tiên rõ ràng:
+   *  Tầng 1 — Khớp mã tuần (W1..W11):
+   *    +170 điểm cho chính bài học của tuần đó, +90 cho khái niệm/công thức/thuật ngữ, +45 cho quiz.
+   *  Tầng 2 — Khớp chính xác tiêu đề / cụm từ viết tắt chuyên ngành:
+   *    Tiêu đề khớp hoàn toàn (+130), bắt đầu bằng từ khóa (+95), chứa nguyên cụm (+78),
+   *    khớp chính xác token viết tắt/alias như WACC, CRP, ALM, FX, 2008 (+110).
+   *  Tầng 3 — Đối chiếu từng từ khóa (hỗ trợ chéo ngôn ngữ & chịu lỗi chính tả 1–2 ký tự):
+   *    Exact token trong tiêu đề (+38) > Prefix tiêu đề (+26) > Alias (+32) > Nội dung (+16)
+   *    > Typo khoảng cách 1 (+20 tiêu đề / +10 nội dung) > Typo khoảng cách 2 (+12 / +6).
+   *  Tầng 4 — Thưởng khớp đủ 100% từ khóa (+45) và ưu tiên loại học liệu
+   *    (Lesson > Formula > Concept > Glossary > Quiz) để xếp hạng kết quả tự nhiên nhất.
+   */
+  function scoreItem(item, q) {
+    if (!q.norm) return 0;
+
+    let score = 0;
+    let matchedTokenCount = 0;
+
+    // --- Tầng 1: Ưu tiên mã tuần (W6, week 6, tuan 6...) ---
+    if (q.weekTarget && item.lessonId === q.weekTarget) {
+      if (item.type === 'lesson') score += 170;
+      else if (item.type === 'concept' || item.type === 'formula' || item.type === 'glossary') score += 90;
+      else score += 45;
+    }
+
+    // --- Tầng 2: Khớp nguyên cụm tiêu đề hoặc viết tắt chuyên ngành ---
+    const isShortCode = q.tokens.length === 1 && q.norm.length >= 2 && q.norm.length <= 6;
+    if (item._normTitleVi === q.norm || item._normTitleEn === q.norm) {
+      score += 130;
+    } else if (item._normTitleVi.startsWith(q.norm) || item._normTitleEn.startsWith(q.norm)) {
+      score += 95;
+    } else if (item._normTitle.indexOf(q.norm) !== -1) {
+      score += 78;
+    }
+
+    if (isShortCode && item._aliasTokens.indexOf(q.norm) !== -1) {
+      // Đẩy bài học / công thức / thuật ngữ gắn trực tiếp với viết tắt (WACC, CRP, ALM, FX, 2008...) lên đầu
+      score += (item.type === 'lesson' || item.type === 'formula' || item.type === 'glossary') ? 110 : 52;
+    } else if (q.norm.length >= 3 && item._normAliases.indexOf(q.norm) !== -1) {
+      score += (item.type === 'lesson') ? 82 : 42;
+    }
+
+    if (q.norm.length >= 3 && item._normBody.indexOf(q.norm) !== -1) {
+      score += 40;
+    }
+
+    // --- Tầng 3: Đối chiếu từng từ khóa + chịu lỗi chính tả nhẹ (1–2 ký tự) ---
+    for (let i = 0; i < q.tokens.length; i++) {
+      const tok = q.tokens[i];
+      if (!tok) continue;
+      let tokScore = 0;
+
+      // 3a) Kiểm tra khớp chính xác hoặc tiền tố trên tiêu đề
+      for (let tIdx = 0; tIdx < item._titleTokens.length; tIdx++) {
+        const w = item._titleTokens[tIdx];
+        if (w === tok) { tokScore = Math.max(tokScore, 38); break; }
+        if (tok.length >= 2 && w.startsWith(tok)) { tokScore = Math.max(tokScore, 26); }
+      }
+
+      // 3b) Kiểm tra trên từ khóa alias / thuật ngữ viết tắt
+      if (tokScore < 32) {
+        for (let aIdx = 0; aIdx < item._aliasTokens.length; aIdx++) {
+          const w = item._aliasTokens[aIdx];
+          if (w === tok) { tokScore = Math.max(tokScore, 32); break; }
+          if (tok.length >= 3 && w.startsWith(tok)) { tokScore = Math.max(tokScore, 20); }
+        }
+      }
+
+      // 3c) Kiểm tra trên nội dung trích đoạn
+      if (tokScore < 18) {
+        for (let bIdx = 0; bIdx < item._bodyTokens.length; bIdx++) {
+          const w = item._bodyTokens[bIdx];
+          if (w === tok) { tokScore = Math.max(tokScore, 18); break; }
+          if (tok.length >= 3 && w.startsWith(tok)) { tokScore = Math.max(tokScore, 12); }
+        }
+      }
+
+      // 3d) Chịu lỗi chính tả nhẹ (1 ký tự cho từ 4–6 chữ, tối đa 2 ký tự cho từ >= 7 chữ)
+      if (tokScore === 0 && tok.length >= 4) {
+        const maxDist = tok.length >= 7 ? 2 : 1;
+        let bestDist = maxDist + 1;
+        let inTitleOrAlias = false;
+        let sameLength = false;
+
+        const considerWord = (w, isPriorityField) => {
+          const d = damerauLevenshtein(tok, w, maxDist);
+          if (d <= maxDist) {
+            const isSameLen = w.length === tok.length;
+            if (
+              d < bestDist ||
+              (d === bestDist && isPriorityField && !inTitleOrAlias) ||
+              (d === bestDist && isPriorityField === inTitleOrAlias && isSameLen && !sameLength)
+            ) {
+              bestDist = d;
+              inTitleOrAlias = isPriorityField;
+              sameLength = isSameLen;
+            }
+          }
+        };
+
+        for (let tIdx = 0; tIdx < item._titleTokens.length; tIdx++) {
+          considerWord(item._titleTokens[tIdx], true);
+        }
+        if (bestDist > 1 || !sameLength) {
+          for (let aIdx = 0; aIdx < item._aliasTokens.length; aIdx++) {
+            considerWord(item._aliasTokens[aIdx], true);
+          }
+        }
+        if (bestDist > maxDist) {
+          for (let bIdx = 0; bIdx < item._bodyTokens.length; bIdx++) {
+            considerWord(item._bodyTokens[bIdx], false);
+          }
+        }
+
+        if (bestDist <= maxDist) {
+          const lenBonus = sameLength ? 4 : 0;
+          if (bestDist === 1) tokScore = (inTitleOrAlias ? 20 : 10) + lenBonus;
+          else if (bestDist === 2) tokScore = (inTitleOrAlias ? 12 : 6) + lenBonus;
+        }
+      }
+
+      if (tokScore > 0) {
+        matchedTokenCount++;
+        score += tokScore;
+      }
+    }
+
+    // Nếu không khớp bất kỳ từ khóa hay mã tuần nào -> loại bỏ
+    if (matchedTokenCount === 0 && !(q.weekTarget && item.lessonId === q.weekTarget)) {
+      return 0;
+    }
+
+    // Yêu cầu tỷ lệ khớp tối thiểu với truy vấn nhiều từ để tránh kết quả nhiễu
+    if (q.tokens.length >= 2 && !(q.weekTarget && item.lessonId === q.weekTarget)) {
+      const ratio = matchedTokenCount / q.tokens.length;
+      if (ratio < 0.5) return 0;
+      if (matchedTokenCount === q.tokens.length) {
+        score += 45; // Thưởng khớp trọn vẹn mọi từ khóa
+      }
+    }
+
+    // --- Tầng 4: Trọng số phụ phân tách thứ tự ưu tiên theo loại học liệu ---
+    const typeBoost = {
+      lesson: 16,
+      formula: 12,
+      concept: 10,
+      glossary: 9,
+      mastery: 4,
+      quickcheck: 3
+    };
+    score += (typeBoost[item.type] || 0);
+
+    return score;
+  }
+
+  // ============================================================
+  // 5. HIGHLIGHT TỪ KHÓA GIỮ NGUYÊN DẤU TIẾNG VIỆT
+  //    (Accent-Preserving Highlight & Dynamic Excerpt Builder)
+  // ============================================================
+  /**
+   * Ánh xạ mỗi ký tự sau chuẩn hóa về đúng vị trí ký tự gốc trong văn bản có dấu.
+   * Nhờ đó gõ "rui ro quoc gia" vẫn bôi đậm chính xác "<mark>Rủi ro Quốc gia</mark>".
+   */
+  function buildNormIndexMap(original) {
+    let norm = '';
+    const map = []; // map[normIdx] = originalIndex
+    let lastWasSpace = true;
+
+    for (let i = 0; i < original.length; i++) {
+      const ch = original[i];
+      const base = ch
+        .toLowerCase()
+        .replace(/đ/g, 'd')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+      if (!base) continue;
+
+      for (let k = 0; k < base.length; k++) {
+        const c = base[k];
+        if (/[a-z0-9%$]/.test(c)) {
+          norm += c;
+          map.push(i);
+          lastWasSpace = false;
+        } else if (!lastWasSpace) {
+          norm += ' ';
+          map.push(i);
+          lastWasSpace = true;
+        }
+      }
+    }
+    return { norm, map };
+  }
+
+  function findMatchRanges(original, q) {
+    if (!original || !q || !q.norm) return [];
+    const { norm, map } = buildNormIndexMap(original);
+    if (!norm) return [];
+
+    const ranges = [];
+    const addSpan = (normStart, normLen) => {
+      if (normStart < 0 || normStart >= map.length) return;
+      const origStart = map[normStart];
+      const endIdx = Math.min(normStart + normLen - 1, map.length - 1);
+      const origEnd = map[endIdx] + 1;
+      ranges.push([origStart, origEnd]);
+    };
+
+    // Ưu tiên tìm nguyên cụm truy vấn trước
+    let pos = norm.indexOf(q.norm);
+    while (pos !== -1) {
+      addSpan(pos, q.norm.length);
+      pos = norm.indexOf(q.norm, pos + q.norm.length);
+    }
+
+    // Bổ sung khớp từng từ khóa (cả từ gõ hơi sai chính tả 1–2 ký tự)
+    if (ranges.length === 0) {
+      const normWords = [];
+      const wordRe = /[a-z0-9%$]+/g;
+      let wm;
+      while ((wm = wordRe.exec(norm)) !== null) {
+        normWords.push({ w: wm[0], idx: wm.index });
+      }
+
+      for (let i = 0; i < q.tokens.length; i++) {
+        const tok = q.tokens[i];
+        if (!tok || tok.length < 2) continue;
+        let foundTok = false;
+        for (let j = 0; j < normWords.length; j++) {
+          const nw = normWords[j];
+          if (nw.w === tok || (tok.length >= 2 && nw.w.startsWith(tok))) {
+            addSpan(nw.idx, Math.min(tok.length, nw.w.length));
+            foundTok = true;
+          }
+        }
+        // Fallback highlight cho từ gõ sai chính tả nhẹ
+        if (!foundTok && tok.length >= 4) {
+          const maxD = tok.length >= 7 ? 2 : 1;
+          for (let j = 0; j < normWords.length; j++) {
+            const nw = normWords[j];
+            if (damerauLevenshtein(tok, nw.w, maxD) <= maxD) {
+              addSpan(nw.idx, nw.w.length);
+            }
+          }
+        }
+      }
+    }
+
+    if (ranges.length === 0) return [];
+    // Gộp các khoảng trùng lấn
+    ranges.sort((a, b) => a[0] - b[0]);
+    const merged = [ranges[0]];
+    for (let i = 1; i < ranges.length; i++) {
+      const prev = merged[merged.length - 1];
+      if (ranges[i][0] <= prev[1]) {
+        prev[1] = Math.max(prev[1], ranges[i][1]);
+      } else {
+        merged.push(ranges[i]);
+      }
+    }
+    return merged;
+  }
+
+  function highlightText(original, q, maxLen) {
+    const str = String(original || '');
+    if (!str) return '';
+    const ranges = findMatchRanges(str, q);
+
+    // Nếu cần cắt trích đoạn dài, căn khung nhìn xoay quanh từ khóa đầu tiên khớp
+    let sliceStart = 0;
+    let sliceEnd = str.length;
+    if (maxLen && str.length > maxLen) {
+      if (ranges.length > 0) {
+        const firstStart = ranges[0][0];
+        sliceStart = Math.max(0, firstStart - Math.floor(maxLen * 0.34));
+        if (sliceStart > 0) {
+          const sp = str.indexOf(' ', sliceStart);
+          if (sp !== -1 && sp < firstStart) sliceStart = sp + 1;
+        }
+        sliceEnd = Math.min(str.length, sliceStart + maxLen);
+      } else {
+        sliceEnd = maxLen;
+      }
+    }
+
+    const prefix = sliceStart > 0 ? '…' : '';
+    const suffix = sliceEnd < str.length ? '…' : '';
+
+    let html = prefix;
+    let cursor = sliceStart;
+    for (let i = 0; i < ranges.length; i++) {
+      const rs = Math.max(ranges[i][0], sliceStart);
+      const re = Math.min(ranges[i][1], sliceEnd);
+      if (re <= rs) continue;
+      if (rs > cursor) html += esc(str.slice(cursor, rs));
+      html += `<mark class="cmd-hl">${esc(str.slice(rs, re))}</mark>`;
+      cursor = re;
+    }
+    if (cursor < sliceEnd) html += esc(str.slice(cursor, sliceEnd));
+    html += suffix;
+    return html;
+  }
+
+  // ============================================================
+  // 6. LỊCH SỬ TÌM KIẾM (localStorage)
+  // ============================================================
+  function getHistory() {
+    const arr = storeGet(HISTORY_KEY, []);
+    return Array.isArray(arr) ? arr.filter(x => typeof x === 'string' && x.trim()) : [];
+  }
+
+  function saveHistory(queryText) {
+    const clean = String(queryText || '').trim();
+    if (!clean || clean.length < 2) return;
+    const prev = getHistory().filter(x => x.toLowerCase() !== clean.toLowerCase());
+    prev.unshift(clean);
+    storeSet(HISTORY_KEY, prev.slice(0, MAX_HISTORY));
+  }
+
+  function removeHistoryItem(queryText) {
+    const next = getHistory().filter(x => x !== queryText);
+    storeSet(HISTORY_KEY, next);
+    renderBody();
+  }
+
+  function clearHistory() {
+    storeSet(HISTORY_KEY, []);
+    renderBody();
+  }
+
+  // ============================================================
+  // 7. THỰC THI TÌM KIẾM & LỌC DANH MỤC
+  // ============================================================
+  function executeSearch(rawQuery) {
+    ui.query = rawQuery;
+    const q = parseQuery(rawQuery);
+    ui.isWeek8 = q.isWeek8;
+
+    const clearBtn = document.getElementById('cmd-clear-input');
+    if (clearBtn) clearBtn.hidden = !q.raw;
+
+    if (!q.norm) {
+      ui.results = [];
+      ui.counts = { all: 0, lessons: 0, terms: 0, quiz: 0 };
+      ui.activeIndex = 0;
+      renderTabs();
+      renderBody();
+      renderFooter();
+      return;
+    }
+
+    const scored = [];
+    for (let i = 0; i < ui.index.length; i++) {
+      const item = ui.index[i];
+      const sc = scoreItem(item, q);
+      if (sc > 0) scored.push({ item, score: sc });
+    }
+    scored.sort((a, b) => b.score - a.score);
+
+    const counts = { all: scored.length, lessons: 0, terms: 0, quiz: 0 };
+    for (let i = 0; i < scored.length; i++) {
+      const cat = scored[i].item.category;
+      if (counts[cat] !== undefined) counts[cat]++;
+    }
+    ui.counts = counts;
+
+    const filtered = ui.category === 'all'
+      ? scored
+      : scored.filter(entry => entry.item.category === ui.category);
+
+    ui.results = filtered.slice(0, MAX_RESULTS).map(entry => entry.item);
+    ui.activeIndex = 0;
+
+    renderTabs();
+    renderBody();
+    renderFooter();
+  }
+
+  // ============================================================
+  // 8. RENDER GIAO DIỆN COMMAND PALETTE
+  // ============================================================
+  function typeMeta(type) {
+    switch (type) {
+      case 'lesson': return { label: t('searchTypeLesson'), cls: 't-lesson' };
+      case 'concept': return { label: t('searchTypeConcept'), cls: 't-lesson' };
+      case 'formula': return { label: t('searchTypeFormula'), cls: 't-term' };
+      case 'glossary': return { label: t('searchTypeGlossary'), cls: 't-term' };
+      case 'mastery': return { label: t('searchTypeMastery'), cls: 't-quiz' };
+      default: return { label: t('searchTypeQuickCheck'), cls: 't-quiz' };
+    }
+  }
+
+  function renderTabs() {
+    const slot = document.getElementById('cmd-filter-tabs');
+    if (!slot) return;
+    const tabs = [
+      { id: 'all', label: t('searchTabAll') },
+      { id: 'lessons', label: t('searchTabLessons') },
+      { id: 'terms', label: t('searchTabTerms') },
+      { id: 'quiz', label: t('searchTabQuiz') }
+    ];
+    const hasQuery = !!ui.query.trim();
+    slot.innerHTML = tabs.map(tab => {
+      const isAct = ui.category === tab.id;
+      const countBadge = hasQuery ? `<span class="cmd-tab-count">${ui.counts[tab.id] || 0}</span>` : '';
+      return `
+        <button type="button" class="cmd-tab ${isAct ? 'active' : ''}" role="tab" aria-selected="${isAct ? 'true' : 'false'}" data-cmd-tab="${tab.id}">
+          <span>${esc(tab.label)}</span>
+          ${countBadge}
+        </button>
+      `;
+    }).join('');
+  }
+
+  function renderW8NoticeHtml() {
+    return `
+      <div class="cmd-w8-notice" role="note">
+        <div class="cmd-w8-title">ℹ️ ${esc(t('searchW8Title'))}</div>
+        <p class="cmd-w8-desc">${esc(t('searchW8Desc'))}</p>
+        <div class="cmd-w8-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-cmd-jump-lesson="w7">${esc(t('searchW8GoW7'))}</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cmd-jump-lesson="w9">${esc(t('searchW8GoW9'))}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderEmptyState() {
+    const history = getHistory();
+    let html = '';
+
+    if (history.length > 0) {
+      html += `
+        <div class="cmd-section-head">
+          <span>🕒 ${esc(t('searchRecentTitle'))}</span>
+          <button type="button" class="cmd-section-action" id="cmd-clear-history">${esc(t('searchClearRecent'))}</button>
+        </div>
+        <div class="cmd-chips-wrap">
+          ${history.map(h => `
+            <span class="cmd-recent-chip" data-cmd-fill="${esc(h)}" role="button" tabindex="0">
+              <span>${esc(h)}</span>
+              <span class="cmd-chip-del" data-cmd-del-history="${esc(h)}" role="button" aria-label="Remove">✕</span>
+            </span>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="cmd-section-head">
+        <span>✨ ${esc(t('searchQuickTitle'))}</span>
+      </div>
+      <div class="cmd-chips-wrap">
+        ${QUICK_TOPICS.map(qt => `
+          <button type="button" class="cmd-quick-chip" data-cmd-fill="${esc(qt.query)}">${esc(qt.label)}</button>
+        `).join('')}
+      </div>
+    `;
+
+    // Hiển thị lối tắt nhanh tới các học phần trọng tâm
+    const quickJumps = [
+      { route: 'w1', code: 'W1', title: bi(LESSONS.w1.title), track: bi(TRACKS[0].short) },
+      { route: 'w4', code: 'W4', title: bi(LESSONS.w4.title), track: bi(TRACKS[1].short) },
+      { route: 'w6', code: 'W6', title: bi(LESSONS.w6.title), track: bi(TRACKS[1].short) },
+      { route: 'formulas', code: 'F&G', title: t('fgTitle'), track: t('navPractice') },
+      { route: 'quiz', code: '30Q', title: t('mqTitle'), track: t('navPractice') }
+    ];
+    html += `
+      <div class="cmd-section-head">
+        <span>🧭 ${esc(t('searchJumpTitle'))}</span>
+      </div>
+      ${quickJumps.map(j => `
+        <button type="button" class="cmd-item" data-cmd-jump-lesson="${esc(j.route)}">
+          <span class="cmd-week-badge">${esc(j.code)}</span>
+          <span class="cmd-item-main">
+            <span class="cmd-item-top"><span class="cmd-item-title">${esc(j.title)}</span></span>
+            <div class="cmd-track-meta">${esc(j.track)}</div>
+          </span>
+          <span class="cmd-item-enter">↵</span>
+        </button>
+      `).join('')}
+    `;
+
+    return html;
+  }
+
+  function renderBody() {
+    const body = document.getElementById('cmd-palette-body');
+    if (!body) return;
+
+    const q = parseQuery(ui.query);
+
+    if (!q.norm) {
+      body.innerHTML = renderEmptyState();
+      return;
+    }
+
+    let html = '';
+
+    // Ngoại lệ đặc biệt cho W8 / Week 8
+    if (ui.isWeek8) {
+      html += renderW8NoticeHtml();
+      if (ui.results.length === 0) {
+        body.innerHTML = html;
+        return;
+      }
+    }
+
+    if (ui.results.length === 0) {
+      html += `
+        <div class="cmd-empty">
+          <p class="cmd-empty-title">${esc(t('searchNoResultsTitle').replace('{q}', ui.query.trim()))}</p>
+          <p class="cmd-empty-sub">${esc(t('searchNoResultsSub'))}</p>
+          <div class="cmd-chips-wrap" style="justify-content:center;padding-bottom:0;">
+            ${QUICK_TOPICS.slice(0, 5).map(qt => `
+              <button type="button" class="cmd-quick-chip" data-cmd-fill="${esc(qt.query)}">${esc(qt.label)}</button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      body.innerHTML = html;
+      return;
+    }
+
+    const lang = state.lang;
+    const altLang = lang === 'vi' ? 'en' : 'vi';
+
+    html += ui.results.map((item, idx) => {
+      const isAct = idx === ui.activeIndex;
+      const meta = typeMeta(item.type);
+      const dispTitle = item.title[lang] || item.title[altLang];
+      const dispBody = item.body[lang] || item.body[altLang];
+
+      // Nếu truy vấn khớp mạnh ở ngôn ngữ kia (cross-language), bổ sung nhãn song ngữ để hiển thị highlight rõ ràng
+      const primaryMatch = findMatchRanges(dispTitle + ' ' + dispBody, q).length > 0;
+      const altSnippetSource = (!primaryMatch && item.title[altLang] !== dispTitle)
+        ? `${item.title[altLang]} — ${item.body[altLang]}`
+        : dispBody;
+
+      const titleHtml = highlightText(dispTitle, q);
+      const snippetHtml = highlightText(altSnippetSource, q, 145);
+      const trackTxt = item.trackCode ? `${item.trackCode} · ${bi(item.trackShort)}` : bi(item.trackShort);
+
+      return `
+        <button
+          type="button"
+          class="cmd-item ${isAct ? 'active' : ''}"
+          role="option"
+          aria-selected="${isAct ? 'true' : 'false'}"
+          data-cmd-idx="${idx}"
+        >
+          <span class="cmd-week-badge">${esc(item.weekCode)}</span>
+          <span class="cmd-item-main">
+            <span class="cmd-item-top">
+              <span class="cmd-item-title">${titleHtml}</span>
+              <span class="cmd-type-pill ${meta.cls}">${esc(meta.label)}</span>
+            </span>
+            <div class="cmd-track-meta">${esc(trackTxt)}</div>
+            <div class="cmd-snippet">${snippetHtml}</div>
+          </span>
+          <span class="cmd-item-enter" aria-hidden="true">↵</span>
+        </button>
+      `;
+    }).join('');
+
+    body.innerHTML = html;
+  }
+
+  function renderFooter() {
+    const foot = document.getElementById('cmd-palette-footer');
+    if (!foot) return;
+    const activeTotal = ui.counts[ui.category] || 0;
+    const countTxt = ui.query.trim()
+      ? esc(t('searchResultsCount').replace('{n}', String(activeTotal)))
+      : esc(state.lang === 'vi' ? 'Gõ tiếng Việt không dấu hoặc tiếng Anh' : 'Supports EN, VI & accent-free queries');
+
+    foot.innerHTML = `
+      <div class="cmd-footer-keys">
+        <span><kbd>↑</kbd><kbd>↓</kbd> ${esc(t('searchFootNav'))}</span>
+        <span><kbd>Enter</kbd> ${esc(t('searchFootOpen'))}</span>
+        <span><kbd>Esc</kbd> ${esc(t('searchFootClose'))}</span>
+        <span><kbd>/</kbd> ${esc(t('searchFootSlash'))}</span>
+      </div>
+      <span>${countTxt}</span>
+    `;
+  }
+
+  function updateActiveVisual(scrollIntoView) {
+    const body = document.getElementById('cmd-palette-body');
+    if (!body) return;
+    const items = body.querySelectorAll('[data-cmd-idx]');
+    items.forEach(el => {
+      const isAct = Number(el.getAttribute('data-cmd-idx')) === ui.activeIndex;
+      el.classList.toggle('active', isAct);
+      el.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      if (isAct && scrollIntoView) {
+        el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+  }
+
+  // ============================================================
+  // 9. ĐIỀU HƯỚNG TỚI BÀI HỌC / MỤC KIẾN THỨC (DEEP-LINK ROUTER)
+  // ============================================================
+  function pulseElement(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('search-target-pulse');
+    void el.offsetWidth; // trigger reflow
+    el.classList.add('search-target-pulse');
+    setTimeout(() => el.classList.remove('search-target-pulse'), 1900);
+  }
+
+  /**
+   * Kết nối trực tiếp sự kiện chọn kết quả với hàm navigate(route, true) của Study Hub:
+   * - Bài học (lesson): mở thẳng trang bài học W1–W11.
+   * - Khái niệm (concept): mở bài học, cuộn tới đúng thẻ Core Concept và phát sáng nhẹ.
+   * - Công thức / Thuật ngữ: mở #formulas, điền sẵn bộ lọc để nổi bật đúng mục.
+   * - Quick Check: mở bài học và cuộn thẳng tới khu vực #sec-f.
+   * - Mastery Quiz: mở #quiz và nhảy trực tiếp tới đúng câu hỏi tương ứng.
+   */
+  function selectResultItem(item) {
+    if (!item) return;
+    if (ui.query.trim()) saveHistory(ui.query.trim());
+    closeModal(false);
+
+    if (item.type === 'lesson') {
+      navigate(item.route, true);
+      return;
+    }
+
+    if (item.type === 'concept') {
+      navigate(item.route, true);
+      requestAnimationFrame(() => {
+        const cards = document.querySelectorAll('#sec-b .concept-card');
+        pulseElement(cards[item.conceptIdx] || document.getElementById('sec-b'));
+      });
+      return;
+    }
+
+    if (item.type === 'quickcheck') {
+      navigate(item.route, true);
+      requestAnimationFrame(() => {
+        const cards = document.querySelectorAll('#lesson-qc-slot .quiz-q-card');
+        pulseElement(cards[item.qcIdx] || document.getElementById('sec-f'));
+      });
+      return;
+    }
+
+    if (item.type === 'formula' || item.type === 'glossary') {
+      state.fgTrack = 'all';
+      state.fgSearch = item.fgSeed || '';
+      navigate('formulas', true);
+      requestAnimationFrame(() => {
+        const target = item.type === 'formula'
+          ? (document.querySelector('#fg-formulas-slot .formula-card') || document.getElementById('fg-formulas-slot'))
+          : (document.querySelector('#fg-glossary-slot tbody tr') || document.getElementById('fg-glossary-slot'));
+        pulseElement(target);
+      });
+      return;
+    }
+
+    if (item.type === 'mastery') {
+      navigate('quiz', true);
+      requestAnimationFrame(() => {
+        if (!state.mq || state.mq.submitted) startMasteryQuiz();
+        const pos = state.mq.order.indexOf(item.mqIdx);
+        if (pos !== -1) {
+          state.mq.current = pos;
+          const main = document.getElementById('main-content');
+          if (main) renderMasteryQuiz(main);
+        }
+        pulseElement(document.querySelector('#main-content .quiz-box'));
+      });
+    }
+  }
+
+  // ============================================================
+  // 10. MỞ / ĐÓNG MODAL & ĐIỀU HƯỚNG BÀN PHÍM
+  // ============================================================
+  function syncOsShortcutBadge() {
+    const badge = document.getElementById('search-kbd');
+    if (!badge) return;
+    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+    badge.textContent = isMac ? '⌘ K' : 'Ctrl K';
+  }
+
+  function syncLang() {
+    const input = document.getElementById('cmd-search-input');
+    if (input) input.placeholder = t('searchModalPlaceholder');
+    if (ui.isOpen) {
+      renderTabs();
+      renderBody();
+      renderFooter();
+    }
+  }
+
+  function openModal(openerEl) {
+    if (!ui.index.length) ui.index = buildSearchIndex();
+    ui.lastOpener = openerEl || document.activeElement;
+    ui.isOpen = true;
+    closeMobileMenu();
+
+    const overlay = document.getElementById('cmd-palette-overlay');
+    const input = document.getElementById('cmd-search-input');
+    if (!overlay || !input) return;
+
+    input.placeholder = t('searchModalPlaceholder');
+    overlay.hidden = false;
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    renderTabs();
+    renderBody();
+    renderFooter();
+
+    requestAnimationFrame(() => {
+      input.focus();
+      input.select();
+    });
+  }
+
+  function closeModal(restoreFocus) {
+    if (!ui.isOpen) return;
+    ui.isOpen = false;
+    const overlay = document.getElementById('cmd-palette-overlay');
+    if (overlay) {
+      overlay.hidden = true;
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+    document.body.style.overflow = '';
+    if (restoreFocus && ui.lastOpener && typeof ui.lastOpener.focus === 'function') {
+      ui.lastOpener.focus();
+    }
+  }
+
+  function isEditableElement(el) {
+    if (!el) return false;
+    const tag = (el.tagName || '').toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select' || el.isContentEditable;
+  }
+
+  function init() {
+    if (ui.initialized) return;
+    ui.initialized = true;
+
+    syncOsShortcutBadge();
+    ui.index = buildSearchIndex();
+    syncLang();
+
+    const triggerBtn = document.getElementById('btn-open-search');
+    const mobileBtn = document.getElementById('btn-mobile-search');
+    const overlay = document.getElementById('cmd-palette-overlay');
+    const input = document.getElementById('cmd-search-input');
+    const clearBtn = document.getElementById('cmd-clear-input');
+    const closeBtn = document.getElementById('cmd-close-btn');
+    const tabsEl = document.getElementById('cmd-filter-tabs');
+    const bodyEl = document.getElementById('cmd-palette-body');
+
+    if (triggerBtn) triggerBtn.addEventListener('click', () => openModal(triggerBtn));
+    if (mobileBtn) mobileBtn.addEventListener('click', () => openModal(mobileBtn));
+    if (closeBtn) closeBtn.addEventListener('click', () => closeModal(true));
+
+    // Đóng khi nhấp vào vùng nền làm mờ bên ngoài hộp thoại
+    if (overlay) {
+      overlay.addEventListener('click', e => {
+        if (e.target === overlay) closeModal(true);
+      });
+    }
+
+    // Debounce 200ms khi gõ từ khóa
+    if (input) {
+      input.addEventListener('input', e => {
+        const val = e.target.value;
+        if (clearBtn) clearBtn.hidden = !val.trim();
+        clearTimeout(ui.debounceTimer);
+        ui.debounceTimer = setTimeout(() => executeSearch(val), DEBOUNCE_MS);
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        clearTimeout(ui.debounceTimer);
+        if (input) { input.value = ''; input.focus(); }
+        executeSearch('');
+      });
+    }
+
+    // Chuyển bộ lọc danh mục (Filter Tabs)
+    if (tabsEl) {
+      tabsEl.addEventListener('click', e => {
+        const btn = e.target.closest('[data-cmd-tab]');
+        if (!btn) return;
+        ui.category = btn.getAttribute('data-cmd-tab');
+        clearTimeout(ui.debounceTimer);
+        executeSearch(input ? input.value : ui.query);
+        if (input) input.focus();
+      });
+    }
+
+    // Sự kiện tương tác trong danh sách kết quả / lịch sử / gợi ý nhanh / ngoại lệ W8
+    if (bodyEl) {
+      bodyEl.addEventListener('click', e => {
+        const delBtn = e.target.closest('[data-cmd-del-history]');
+        if (delBtn) {
+          e.stopPropagation();
+          removeHistoryItem(delBtn.getAttribute('data-cmd-del-history'));
+          return;
+        }
+        if (e.target.closest('#cmd-clear-history')) {
+          clearHistory();
+          return;
+        }
+        const fillEl = e.target.closest('[data-cmd-fill]');
+        if (fillEl) {
+          const val = fillEl.getAttribute('data-cmd-fill');
+          clearTimeout(ui.debounceTimer);
+          if (input) { input.value = val; input.focus(); }
+          executeSearch(val);
+          return;
+        }
+        const jumpEl = e.target.closest('[data-cmd-jump-lesson]');
+        if (jumpEl) {
+          const route = jumpEl.getAttribute('data-cmd-jump-lesson');
+          if (ui.query.trim()) saveHistory(ui.query.trim());
+          closeModal(false);
+          navigate(route, true);
+          return;
+        }
+        const resEl = e.target.closest('[data-cmd-idx]');
+        if (resEl) {
+          const idx = Number(resEl.getAttribute('data-cmd-idx'));
+          selectResultItem(ui.results[idx]);
+        }
+      });
+
+      // Đồng bộ hover chuột với trạng thái đang chọn để chuyển đổi chuột <-> bàn phím mượt mà
+      bodyEl.addEventListener('mousemove', e => {
+        const resEl = e.target.closest('[data-cmd-idx]');
+        if (!resEl) return;
+        const idx = Number(resEl.getAttribute('data-cmd-idx'));
+        if (idx !== ui.activeIndex) {
+          ui.activeIndex = idx;
+          updateActiveVisual(false);
+        }
+      });
+    }
+
+    // Điều hướng bàn phím toàn trang & trong Command Palette
+    document.addEventListener('keydown', e => {
+      // Mở/đóng bằng Ctrl+K hoặc Cmd+K
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (ui.isOpen) closeModal(true);
+        else openModal(document.activeElement);
+        return;
+      }
+
+      // Mở nhanh bằng phím "/" khi không đang gõ trong ô nhập liệu khác
+      if (!ui.isOpen && e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !isEditableElement(document.activeElement)) {
+        e.preventDefault();
+        openModal(document.activeElement);
+        return;
+      }
+
+      if (!ui.isOpen) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeModal(true);
+        return;
+      }
+
+      if (e.key === 'ArrowDown') {
+        if (ui.results.length > 0) {
+          e.preventDefault();
+          ui.activeIndex = (ui.activeIndex + 1) % ui.results.length;
+          updateActiveVisual(true);
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowUp') {
+        if (ui.results.length > 0) {
+          e.preventDefault();
+          ui.activeIndex = (ui.activeIndex - 1 + ui.results.length) % ui.results.length;
+          updateActiveVisual(true);
+        }
+        return;
+      }
+
+      if (e.key === 'Enter') {
+        if (ui.results.length > 0 && ui.results[ui.activeIndex]) {
+          e.preventDefault();
+          selectResultItem(ui.results[ui.activeIndex]);
+        } else if (ui.isWeek8) {
+          e.preventDefault();
+          closeModal(false);
+          navigate('w7', true);
+        }
+      }
+    });
+  }
+
+  // Xuất API công khai để lõi ứng dụng đồng bộ ngôn ngữ & tái sử dụng
+  window.IFI_SEARCH = {
+    init,
+    open: openModal,
+    close: closeModal,
+    syncLang,
+    normalizeViText,
+    damerauLevenshtein
+  };
+})();
 
 
 
